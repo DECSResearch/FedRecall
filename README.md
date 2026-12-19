@@ -1,3 +1,91 @@
-# FedRecall
+<h1 align="center">FedRecall</h1>
 
-Official implementation of [FedRecall: Resilient and Resource-Efficient Federated Unlearning under Data Heterogeneity](https://doi.org/10.1109/SMC63593.2026.11789184), IEEE SMC 2026.
+<p align="center">
+  <strong>Resilient and Resource-Efficient Federated Unlearning under Data Heterogeneity</strong>
+</p>
+
+<p align="center">
+  Changcun&nbsp;Lei, Muhammad&nbsp;Hamza&nbsp;Karim, Prakash&nbsp;Ranganathan<br>
+  <em>IEEE SMC 2026</em>
+</p>
+
+<p align="center">
+  <a href="https://doi.org/10.1109/SMC63593.2026.11789184">Paper</a> &nbsp;·&nbsp;
+  <a href="main.ipynb">Notebook</a> &nbsp;·&nbsp;
+  <a href="experiments/paper_matrix.md">Results</a> &nbsp;·&nbsp;
+  <a href="#citation">BibTeX</a>
+</p>
+
+Official PyTorch implementation of **FedRecall** for client-level federated unlearning with non-IID data.
+
+One branch [replays updates](federaser.py#L329) from retained clients. A second branch distills the original global model into a student using clean data from a subset of those clients. [FedRecall](hybrideraser.py) adjusts the mixing weight at each step based on both branches’ validation accuracy and recent trends. The reference runs fuse the branches at steps 5 and 10.
+
+## Quick start
+
+Use a fresh Python 3.12 environment.
+
+```bash
+git clone https://github.com/DECSResearch/FedRecall.git
+cd FedRecall
+python -m pip install -r requirements.txt
+python -m pip install jupyterlab ipykernel
+python -m jupyter lab main.ipynb
+```
+
+For a first run, set `SCENARIO_ID = "E1-01"` in [main.ipynb](main.ipynb) and run the cells in order. This preset trains on MNIST with 10 clients, removes two clients and saves the metrics to `results.xlsx`.
+
+Leaving `SCENARIO_ID = None` uses the notebook’s editable configuration. The default EMNIST-Balanced run has 50 clients and can generate over 21 GiB of training history.
+
+## Experiments
+
+The [14 presets](experiments/run_matrix_seed42.json) use ResNet-18, 10 federated rounds and seed 42. Each experiment removes 20% of clients. We vary the number of clients and the Dirichlet concentration α.
+
+| Dataset | Clients at α = 0.5 | Clients at α = 0.1 |
+|:--|:--:|:--:|
+| MNIST | 10, 25, 50 | 25 |
+| Fashion-MNIST | 10, 25, 50 | 25 |
+| EMNIST-Balanced | 10, 25, 50 | 25 |
+| SVHN | 25 | — |
+| CIFAR-10 | 25 | — |
+
+Each run reports **clean test accuracy** and **backdoor success rate** for the original model, FedEraser, KD, FedRecall, FedRecover and retraining from scratch.
+
+[Tables I–III](experiments/paper_matrix.md) contain the published results. Fresh runs may differ. The [implementation notes](experiments/server_run_seed42.md#reference-configuration) describe the replay calibration, client partitions and BatchNorm handling in this release.
+
+<details>
+<summary><strong>Run all 14 experiments</strong></summary>
+
+Preview the queue without downloading data or starting training.
+
+```bash
+python experiments/run_queue.py --dry-run
+```
+
+Run the experiments sequentially, then collect the results. Use a fresh output directory for each revision.
+
+```bash
+python experiments/run_queue.py --output-dir outputs/seed42
+python experiments/collect_results.py --output-dir outputs/seed42
+```
+
+The collector writes `outputs/seed42/seed42_results.zip`. Model checkpoints stay in the individual run directories. See the [experiment guide](experiments/server_run_seed42.md) for configuration, resource requirements and recovery.
+
+</details>
+
+## Citation
+
+```bibtex
+@inproceedings{lei2026fedrecall,
+  title     = {{FedRecall}: Resilient and Resource-Efficient Federated
+               Unlearning under Data Heterogeneity},
+  author    = {Lei, Changcun and Karim, Muhammad Hamza and Ranganathan, Prakash},
+  booktitle = {2026 IEEE International Conference on Systems, Man, and Cybernetics (SMC)},
+  pages     = {2130--2136},
+  year      = {2026},
+  doi       = {10.1109/SMC63593.2026.11789184}
+}
+```
+
+## License
+
+[MIT License](LICENSE)
