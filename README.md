@@ -1,5 +1,3 @@
 # FedRecall
- 
-Open-source implementation for the paper **"FedRecall: Resilient and Resource-Efficient Federated Unlearning under Data Heterogeneity"** (IEEE SMC 2026).
 
-The codebase retains the original project name HybridEraser; the two names refer to the same framework.
+Official implementation of [FedRecall: Resilient and Resource-Efficient Federated Unlearning under Data Heterogeneity](https://doi.org/10.1109/SMC63593.2026.11789184), IEEE SMC 2026.

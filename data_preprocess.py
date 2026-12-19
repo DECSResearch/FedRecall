@@ -1,10 +1,12 @@
 import os
+from copy import copy
+import warnings
 import numpy as np
 import torch
 from torchvision import datasets, transforms
 from torch.utils.data import DataLoader, Dataset, random_split, Subset, ConcatDataset
 from typing import Tuple, List, Dict, Optional
-from backdoor import BackdoorAttack
+from backdoor import BackdoorAttack, PoisonedDataset
 
 
 class Cutout(object):
@@ -19,16 +21,13 @@ class Cutout(object):
 
         mask = np.ones((h, w), np.float32)
 
-        for n in range(self.n_holes):
+        for _ in range(self.n_holes):
             y = np.random.randint(h)
             x = np.random.randint(w)
 
-        y1 = np.clip(y - self.length // 2, 0, h)
-        y2 = np.clip(y + self.length // 2, 0, h)
-        x1 = np.clip(x - self.length // 2, 0, w)
-        x2 = np.clip(x + self.length // 2, 0, w)
-
-        mask[y1:y2, x1:x2] = 0.
+            y1 = y - self.length // 2
+            x1 = x - self.length // 2
+            mask[max(0, y1):y1 + self.length, max(0, x1):x1 + self.length] = 0.
 
         mask = torch.from_numpy(mask)
         mask = mask.expand_as(img)
@@ -142,6 +141,8 @@ def load_dataset(dataset_name: str, data_dir: str = './data') -> Tuple[Dataset, 
 def create_iid_splits(dataset: Dataset, num_clients: int) -> List[Dataset]:
     # 将数据集随机均分为 IID 分区
     total_size = len(dataset)
+    if not 1 <= num_clients <= total_size:
+        raise ValueError("Each client requires at least one training sample")
     partition_size = total_size // num_clients
     lengths = [partition_size] * (num_clients - 1)
     lengths.append(total_size - sum(lengths))
@@ -149,35 +150,63 @@ def create_iid_splits(dataset: Dataset, num_clients: int) -> List[Dataset]:
     return partitions
 
 
-def create_dirichlet_splits(dataset: Dataset, num_clients: int, alpha: float) -> List[Dataset]:
+def create_dirichlet_splits(dataset: Dataset, num_clients: int, alpha: float,
+                            *, indices=None, labels=None) -> List[Dataset]:
     # 使用 Dirichlet 分布 (参数 alpha) 将数据划分给多个客户端 (非IID)
     # 兼容 .targets / .labels
-    if hasattr(dataset, 'targets'):
-        raw_labels = dataset.targets
-    elif hasattr(dataset, 'labels'):
-        raw_labels = dataset.labels
-    else:
+    if labels is None:
+        labels = getattr(dataset, "targets", getattr(dataset, "labels", None))
+    if labels is None:
         raise ValueError("Dataset does not have a 'targets' or 'labels' attribute")
-    # 提取标签数组
-    labels = raw_labels.numpy() if isinstance(raw_labels, torch.Tensor) else np.array(raw_labels)
-    num_classes = len(np.unique(labels))
-    # 每个类别按 Dirichlet(alpha) 采样出在各客户端上的比例分布
-    label_distribution = np.random.dirichlet([alpha] * num_clients, num_classes)
-    # 获取每个类别对应的数据索引列表，并打乱顺序
-    class_indices = [np.where(labels == c)[0] for c in range(num_classes)]
+    pool = np.arange(len(dataset)) if indices is None else np.asarray(indices)
+    if not 1 <= num_clients <= len(pool) or not np.isfinite(alpha) or alpha <= 0:
+        raise ValueError("Dirichlet partition requires positive alpha and at least one sample per client")
+    labels = np.asarray(labels)[pool]
+    class_indices = [pool[labels == c] for c in np.unique(labels)]
+
+    def draw():
+        return np.random.dirichlet([alpha] * num_clients, len(class_indices))
+
+    # Preserve the RNG order of both entry points for existing nonempty splits.
+    distribution = draw() if indices is None else None
     for idx_list in class_indices:
         np.random.shuffle(idx_list)
-    # 按照每个类别的比例，将索引切分给各客户端
-    client_indices: List[List[int]] = [[] for _ in range(num_clients)]
-    for c_idx, fracs in zip(class_indices, label_distribution):
-        # 计算当前类别在各客户端的分割点索引
-        split_points = (np.cumsum(fracs)[:-1] * len(c_idx)).astype(int)
-        splits = np.split(c_idx, split_points)  # 切分得到每个客户端该类别的索引片段
-        for i, part in enumerate(splits):
-            client_indices[i].extend(part.tolist())
-    # 构建每个客户端对应的数据子集
-    client_datasets = [Subset(dataset, indices) for indices in client_indices]
-    return client_datasets
+    for _ in range(100):
+        if distribution is None:
+            distribution = draw()
+        client_indices = [[] for _ in range(num_clients)]
+        for c_idx, fracs in zip(class_indices, distribution):
+            split_points = (np.cumsum(fracs)[:-1] * len(c_idx)).astype(int)
+            for i, part in enumerate(np.split(c_idx, split_points)):
+                client_indices[i].extend(part.tolist())
+        if all(client_indices):
+            return [Subset(dataset, ids) for ids in client_indices]
+        distribution = None
+    raise ValueError("Empty Dirichlet clients after 100 draws. Increase alpha or reduce num_clients.")
+
+
+def validation_split(train_dataset, test_dataset, indices):
+    """Keep training indices but use deterministic evaluation transforms for validation."""
+    clean = copy(train_dataset)
+    if hasattr(test_dataset, "transform"):
+        clean.transform = test_dataset.transform
+    return Subset(clean, indices)
+
+
+def select_kd_clients(partitions, removed, positions):
+    """Interpret KD positions in the ordered list of clean retained clients."""
+    removed = set(removed)
+    if removed.difference(range(len(partitions))) or len(removed) == len(partitions):
+        raise ValueError("Invalid unlearn_clients or no retained clients")
+    available = [i for i, part in enumerate(partitions)
+                 if i not in removed and not isinstance(part, PoisonedDataset)]
+    positions = positions or [0]
+    selected = [available[i] for i in positions if isinstance(i, int) and 0 <= i < len(available)]
+    if len(selected) != len(set(selected)):
+        raise ValueError("Duplicate kd_clean_clients positions would repeat training data")
+    if selected and len(selected) != len(positions):
+        warnings.warn(f"Some kd_clean_clients positions are out of range. Using client IDs {selected}.")
+    return selected
 
 
 def create_data_loaders(partitions, batch_size=32, test_dataset=None):
@@ -278,7 +307,7 @@ def get_partitioned_data(dataset_name: str,
                 # 提取当前客户端的后门参数，如未提供某项则使用默认值
                 target_label = params.get('target_label', 7)
                 poison_ratio = params.get('poison_ratio', 0.3)
-                trigger_pattern = params.get('trigger_pattern')  # 'cross'
+                trigger_pattern = params.get('trigger_pattern', 'square')
                 trigger_size = params.get('trigger_size', 5)
                 print(f"Implementing backdoor attack on client {client_id}")
                 print(f"Backdoor parameters for client {client_id}: "

@@ -1,0 +1,36 @@
+# Local Python and Jupyter state
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Datasets, run outputs and checkpoints
+/data/
+/mnist-cache/
+/fl_history/
+/models/
+/hybrid/
+/triggered/
+/runs/
+/outputs/
+/preflight/
+*.pth
+*.pt
+*.pkl
+*.npz
+*.log
+*.xlsx
+*.zip
+*.part
+/comparison.csv
+/hardware.csv
+/progress.json
+/queue.lock

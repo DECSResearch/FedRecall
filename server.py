@@ -3,7 +3,8 @@ import numpy as np
 import torch
 import copy
 import pickle
-from typing import Dict, List, Tuple, Any
+import warnings
+from typing import Dict
 from path_utils import resolve_output_path
 
 
@@ -23,6 +24,9 @@ class Server:
         """
         self.client_updates_history = {}  # Store client updates for all rounds
         self.aggregation_history = {}     # Store aggregated weight results for all rounds
+        self.initial_global_weights = None
+        self.training_protocol = None
+        self.train_metrics = {}
         self._map_to_mydrive = map_to_mydrive
         self.save_dir = resolve_output_path(save_dir) if map_to_mydrive else save_dir
         self.current_round = 0
@@ -32,6 +36,10 @@ class Server:
             os.makedirs(self.save_dir)
             print(f"Created directory for FL history: {self.save_dir}")
     
+    def store_initial_model(self, weights: Dict[str, np.ndarray]) -> None:
+        """Snapshot the original model before round 0, including CPU-backed arrays."""
+        self.initial_global_weights = copy.deepcopy(weights)
+
     def store_client_updates(self, client_id: int, 
                             client_weights: Dict[str, np.ndarray],
                             sample_size: int) -> None:
@@ -79,7 +87,7 @@ class Server:
         }
         
         with open(history_path, 'wb') as f:
-            pickle.dump(history_data, f)
+            pickle.dump(history_data, f, protocol=pickle.HIGHEST_PROTOCOL)
         
         print(f"Saved round {self.current_round} history to {history_path}")
         return history_path
@@ -156,13 +164,16 @@ class Server:
         os.makedirs(os.path.dirname(filepath) or ".", exist_ok=True)
         
         complete_data = {
+            'initial_global_weights': self.initial_global_weights,
+            'training_protocol': self.training_protocol,
+            'train_metrics': self.train_metrics,
             'client_updates_history': self.client_updates_history,
             'aggregation_history': self.aggregation_history,
             'current_round': self.current_round
         }
         
         with open(filepath, 'wb') as f:
-            pickle.dump(complete_data, f)
+            pickle.dump(complete_data, f, protocol=pickle.HIGHEST_PROTOCOL)
         
         print(f"Saved complete history to {filepath}")
         return filepath
@@ -177,8 +188,40 @@ class Server:
         with open(filepath, 'rb') as f:
             complete_data = pickle.load(f)
         
+        self.initial_global_weights = complete_data.get('initial_global_weights')
+        self.training_protocol = complete_data.get('training_protocol')
+        self.train_metrics = complete_data.get('train_metrics', {})
         self.client_updates_history = complete_data['client_updates_history']
         self.aggregation_history = complete_data['aggregation_history']
         self.current_round = complete_data['current_round']
         
         print(f"Loaded complete history from {filepath}")
+
+    def restore_training(self, history_path, model_path, model, expected_protocol, rounds):
+        """Restore both ends of a completed run without training or saving over it."""
+        self.load_complete_history(history_path)
+        if self.initial_global_weights is None:
+            raise ValueError("History lacks initial_global_weights. Rerun original training.")
+        if self.current_round != rounds or rounds - 1 not in self.aggregation_history:
+            raise ValueError("Training history does not match the configured number of rounds")
+        saved = self.training_protocol or {}
+        for key, value in expected_protocol.items():
+            if key in saved and saved[key] != value:
+                raise ValueError(f"Saved training history does not match {key}")
+        if "partition_signature" not in saved:
+            warnings.warn("Legacy history has no partition signature. Original client splits cannot be verified.")
+        state = torch.load(model_path, map_location="cpu", weights_only=True)
+        final = self.aggregation_history[rounds - 1]
+
+        def matches(key, tensor):
+            # FedAvg records a rounded numpy.float32 scalar for each integer BN
+            # counter. Compare its value directly, without truncating fractions.
+            if key.rsplit(".", 1)[-1] == "num_batches_tracked":
+                counter = torch.as_tensor(final[key])
+                return counter.ndim == tensor.ndim == 0 and tensor.item() == counter.item()
+            return torch.equal(tensor, torch.as_tensor(final[key], dtype=tensor.dtype))
+
+        if state.keys() != final.keys() or any(not matches(k, v) for k, v in state.items()):
+            raise ValueError("Saved model does not match the final aggregate in training history")
+        model.load_state_dict(state)
+        model.eval()

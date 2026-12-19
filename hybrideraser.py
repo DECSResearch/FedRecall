@@ -2,22 +2,15 @@ import torch
 import torch.nn.functional as F
 import torch.nn as nn
 import torch.optim as optim
-# (已添加) 导入 DataLoader 和 random_split。
-from torch.utils.data import DataLoader, random_split
-import copy
+from torch.utils.data import DataLoader
 import numpy as np
-import time
 import os
-import pickle
 from typing import Dict, List, Tuple, Optional
 
-from fedavg import fedavg, get_model_weights, set_model_weights
+from fedavg import get_model_weights, set_model_weights
 from model import model_init
-from data_preprocess import get_partitioned_data
-from server import Server
-from federaser import FedEraser
-from kd import subtract_model, knowledge_distillation
-from backdoor import evaluate_backdoor
+from federaser import FedEraser, is_bn_buffer, replay_bn_policy
+from backdoor import backdoor_eval_kwargs, evaluate_backdoor
 from path_utils import resolve_output_path
  
 
@@ -32,7 +25,8 @@ class HybridEraser:
                  aggregation_interval: int = 5,
                  aggregation_alpha: float = 0.5,
                  use_dynamic_alpha: bool = True,
-                 save_dir: str = './hybrid_results'):
+                 save_dir: str = './hybrid_results',
+                 init_state_dict: Optional[Dict[str, torch.Tensor]] = None):
         self.config = config
         self.device = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -40,13 +34,13 @@ class HybridEraser:
         # 仅保留 'federaser+kd'
         self.hybrid_branch = 'federaser+kd'
 
-        # 兼容键名：优先使用 aggregation_interval；否则回退 hybrid_aggregation_interval；再否则使用默认值 5
+        # 显式配置优先，默认每 5 步融合，末步必融合。
         if 'aggregation_interval' in config:
             self.aggregation_interval = config['aggregation_interval']
         elif 'hybrid_aggregation_interval' in config:
             self.aggregation_interval = config['hybrid_aggregation_interval']
         else:
-            self.aggregation_interval = 5
+            self.aggregation_interval = aggregation_interval
 
         self.model_path = model_path
         self.history_path = history_path
@@ -57,10 +51,6 @@ class HybridEraser:
         self.save_dir = resolve_output_path(save_dir)
         os.makedirs(self.save_dir, exist_ok=True)
 
-        # 是否在聚合后重估 BN 统计（默认关闭，按需开启）
-        self.reestimate_bn: bool = bool(config.get("reestimate_bn", False))
-        # 仅在首次聚合后执行一次 BN 重估
-        self._bn_reestimated_once: bool = False
         # 仅按验证集准确率进行聚合（开关 + 模式）
         # accuracy_only_mode: 'ratio' -> alpha = fed_acc / (fed_acc + kd_acc)
         #                      'argmax' -> alpha = 1.0 if fed_acc >= kd_acc else 0.0
@@ -68,28 +58,7 @@ class HybridEraser:
         # 强制仅使用比例分配（不支持胜者全拿）
         self.accuracy_only_mode: str = "ratio"
 
-        # KD 教师采用原始全局模型
-        self.teacher_model = model_init(config).to(self.device)
-        self.teacher_model.load_state_dict(torch.load(model_path, map_location=self.device))
-        self.teacher_model.eval()
-        # 共享随机初始化权重：用于让 Fed 分支与 KD 学生在首次聚合前从同一起点出发
-        _shared_init_model = model_init(config).to(self.device)
-        self.shared_init_weights = get_model_weights(_shared_init_model)
-
-        with open(history_path, 'rb') as f:
-            complete_history = pickle.load(f)
-        self.client_updates_history = complete_history['client_updates_history']
-        self.aggregation_history = complete_history['aggregation_history']
-
         self.dataset = config['dataset']
-
-        # --- Dynamic alpha internal state (EMA, history, smoothing) ---
-        self._dyn_prev_alpha: float = float(self.aggregation_alpha)
-        self._dyn_fed_ema: Optional[float] = None
-        self._dyn_kd_ema: Optional[float] = None
-        self._dyn_fed_hist: List[float] = []
-        self._dyn_kd_hist: List[float] = []
-        self._dyn_total_rounds: int = 0
 
         # === 客户端侧分支：按 hybrid_branch 实例化 ===
         self.branch = FedEraser(model_path=model_path,
@@ -99,15 +68,26 @@ class HybridEraser:
                                 save_dir=os.path.join(self.save_dir, 'models'),
                                 device=self.device)
 
+        self.teacher_model = self.branch.global_model
+        self.teacher_model.eval()
+        self.shared_init_weights = self.branch.initial_weights(init_state_dict)
         self.remaining_clients: Optional[List[int]] = None
         self.student_model: Optional[nn.Module] = None
         self.train_loaders: List[DataLoader] = []
 
-        # (已修改) 这些将在 .run() 中被设置为 85% 测试集、10% KD训练集 和 5% 验证集。
         self.test_loader: DataLoader = None
         self.val_loader: DataLoader = None
         self.kd_loader: DataLoader = None
+        self._reset_run_state(0)
 
+    def _reset_run_state(self, total_rounds: int) -> None:
+        """Start a new controller trajectory without mutating an earlier run's history."""
+        self._dyn_prev_alpha = float(self.aggregation_alpha)
+        self._dyn_fed_ema: Optional[float] = None
+        self._dyn_kd_ema: Optional[float] = None
+        self._dyn_fed_hist: List[float] = []
+        self._dyn_kd_hist: List[float] = []
+        self._dyn_total_rounds = total_rounds
         self.history = {
             'round': [],
             'test_loss': [],
@@ -122,8 +102,14 @@ class HybridEraser:
             'kd_loss': [],
             'kd_accuracy': [],
             'kd_backdoor_success_rate': [],
+            # One controller entry per replay step, including steps without fusion.
+            'alpha': [],
+            'fed_val_accuracy': [],
+            'kd_val_accuracy': [],
             # 追加：聚合后指标（与上面的 test_* 等价，单独留存便于导出）
             'agg_round': [],
+            'agg_step': [],
+            'agg_alpha': [],
             'agg_loss': [],
             'agg_accuracy': [],
             'agg_backdoor_success_rate': []
@@ -131,61 +117,39 @@ class HybridEraser:
 
     def _aggregate_weights(self, weights_a: Dict[str, np.ndarray],
                            weights_b: Dict[str, np.ndarray], alpha: float) -> Dict[str, np.ndarray]:
+        """The released code fuses client and student BN buffers with the same alpha."""
+        policy = replay_bn_policy(self.config)
         aggregated = {}
-        bn_keys = ("running_mean", "running_var", "num_batches_tracked")
-        for key in weights_a:
-            if key in weights_b:
-                wa = weights_a[key]
-                wb = weights_b[key]
-
-                if not isinstance(wa, np.ndarray):
-                    wa = np.array(wa, dtype=np.float32)
-                if not isinstance(wb, np.ndarray):
-                    wb = np.array(wb, dtype=np.float32)
-
-                if wa.shape != wb.shape:
-                    # 尝试广播标量权重（例如 batchnorm 的 num_batches_tracked）。
-                    if wa.ndim == 0 and wb.ndim > 0:
-                        wa = np.broadcast_to(wa, wb.shape)
-                    elif wb.ndim == 0 and wa.ndim > 0:
-                        wb = np.broadcast_to(wb, wa.shape)
-                    elif wa.shape != wb.shape:
-                        # 如果形状仍然不匹配，发出警告并跳过（保留 a）
-                        print(f"Warning: Skipping aggregation for key {key} due to shape mismatch: {wa.shape} vs {wb.shape}")
-                        aggregated[key] = np.array(weights_a[key], dtype=np.float32)
-                        continue
-
-                # BN 运行统计与普通参数统一按 alpha 加权聚合；对计数进行取整
-                out = alpha * wa + (1.0 - alpha) * wb
-                if "num_batches_tracked" in key:
-                    out = np.round(out).astype(np.int64).astype(np.float32)
-                aggregated[key] = np.array(out, dtype=np.float32)
-            else:
-                val = weights_a[key]
-                if not isinstance(val, np.ndarray):
-                    val = np.array(val, dtype=np.float32)
-                aggregated[key] = val
+        for key, wa in weights_a.items():
+            if is_bn_buffer(key) and policy != "client_average":
+                aggregated[key] = wa.copy()
+                continue
+            wb = weights_b[key]
+            if wa.shape != wb.shape:
+                raise ValueError(f"Shape mismatch for {key}: {wa.shape} vs {wb.shape}")
+            aggregated[key] = alpha * wa + (1.0 - alpha) * wb
+            if key.rsplit(".", 1)[-1] == "num_batches_tracked":
+                aggregated[key] = np.asarray(np.round(aggregated[key]), dtype=np.float32)
         return aggregated
-    
-    def _reestimate_bn_stats(self, model: nn.Module, loader: Optional[DataLoader], max_batches: int = 50) -> None:
-        if loader is None:
-            return
-        was_training = model.training
-        model.train()
-        seen = 0
-        with torch.no_grad():
-            for data, _ in loader:
-                data = data.to(self.device)
-                _ = model(data)
-                seen += 1
-                if seen >= max_batches:
-                    break
-        if not was_training:
-            model.eval()
+
+    @torch.no_grad()
+    def _validation_accuracies(self, client_model: nn.Module, student_model: nn.Module) -> Tuple[float, float]:
+        """Compare both branches on the same clean batches, with no test-set fallback."""
+        if self.val_loader is None:
+            raise ValueError("Validation data is required for accuracy-based fusion")
+        client_model.eval()
+        student_model.eval()
+        fed_correct = kd_correct = total = 0
+        for data, target in self.val_loader:
+            data, target = data.to(self.device), target.to(self.device)
+            fed_correct += (client_model(data).argmax(1) == target).sum().item()
+            kd_correct += (student_model(data).argmax(1) == target).sum().item()
+            total += target.size(0)
+        if not total:
+            raise ValueError("Validation loader yielded no samples for fusion")
+        return 100.0 * fed_correct / total, 100.0 * kd_correct / total
 
     def _evaluate_performance(self, model: nn.Module, loader: Optional[DataLoader] = None) -> Tuple[float, float, float]:
-        """ (已修改) 使用指定的 loader (默认为 self.test_loader) 评估模型 """
-        # 如果未指定 loader，则使用 85% 的测试集
         eval_loader = loader if loader is not None else self.test_loader
         
         if eval_loader is None or len(eval_loader.dataset) == 0:
@@ -209,15 +173,8 @@ class HybridEraser:
         test_loss /= total if total > 0 else 1
         accuracy = 100.0 * correct / total if total > 0 else 0.0
         
-        # 从 config 中获取目标标签/触发器参数（尽量兼容你的 backdoor.py）
-        target_label = self.config.get("backdoor_target", 7)
         backdoor_sr = evaluate_backdoor(
-            model, eval_loader, self.device,
-            target_label=target_label,
-            trigger_pattern=self.config.get("backdoor_pattern", 'square'),
-            trigger_size=self.config.get("backdoor_size", 5),
-            dataset_name=self.dataset,
-            trigger_color='white'
+            model, eval_loader, self.device, **backdoor_eval_kwargs(self.config)
         )
         
         return test_loss, accuracy, backdoor_sr
@@ -226,8 +183,8 @@ class HybridEraser:
             clients_to_remove: List[int],
             train_loaders: List[DataLoader],
             test_loader: DataLoader,  # 测试集（由外部传入）
-            val_loader: DataLoader,   # 验证集（由外部传入，用于动态 alpha）
-            kd_loader: DataLoader,    # KD 训练集（来自 unlearn_clients 原始分片）
+            val_loader: Optional[DataLoader],  # 动态权重和验证准确率比例模式需要验证集
+            kd_loader: DataLoader,    # KD 训练集（保留客户端分片）
             max_rounds: Optional[int],
             batch_size: int,
             lr: float,
@@ -236,14 +193,16 @@ class HybridEraser:
             kd_alpha: float,
             output_excel_path: Optional[str] = None) -> Tuple[nn.Module, Dict]:
         
-        total_rounds = len(self.aggregation_history)
-        rounds_to_process = list(range(min(max_rounds, total_rounds))) if max_rounds else list(range(total_rounds))
-        
-        # 统一客户端选择与 loader 对齐
-        self.remaining_clients = self.branch.select_remaining_clients(clients_to_remove)
-        # train_loaders 为全体客户端的 loader 列表，按 remaining_clients 筛
-        self.train_loaders = [train_loaders[cid] for cid in self.remaining_clients]
-        
+        if self.kd_epochs_per_round > 0 and self.aggregation_interval <= 0:
+            raise ValueError("aggregation_interval must be positive for hybrid fusion")
+        rounds_to_process = self.branch.replay_rounds(
+            self.config.get("federaser_specific_rounds"), max_rounds
+        )
+        self._reset_run_state(len(rounds_to_process))
+        loaders = self.branch.retained_loaders(clients_to_remove, train_loaders)
+        self.remaining_clients = list(loaders)
+        self.train_loaders = list(loaders.values())
+
         # (已修改) 设置验证集、测试集和KD训练集
         self.test_loader = test_loader
         self.val_loader = val_loader
@@ -251,17 +210,14 @@ class HybridEraser:
 
         # 学生初始化（KD 分支）
         self.student_model = model_init(self.config).to(self.device)
-        # 使用共享的随机初始化权重作为 KD 学生的起点
+        # 使用共享的初始化权重作为 KD 学生的起点
         self.student_model = set_model_weights(self.student_model, self.shared_init_weights, self.device)
         self.student_model.train()
 
         current_branch_weights: Optional[Dict[str, np.ndarray]] = None
         current_branch_model: Optional[nn.Module] = None
-        # 使用共享的随机初始化权重作为 Fed 分支首次轮次的起点
+        # 使用共享的初始化权重作为 Fed 分支首次轮次的起点
         current_branch_weights = dict(self.shared_init_weights)
-
-        # For dynamic alpha phase scheduling
-        self._dyn_total_rounds = len(rounds_to_process)
 
         # Debug-only: if enabled, print baseline once and continue
         if self.config.get("debug_baseline_only"):
@@ -296,45 +252,19 @@ class HybridEraser:
             b_loss0, b_acc0, b_bsr0 = self._evaluate_performance(tmp_model)
             print(f"[Hybrid Baseline Preview] Test Loss: {b_loss0:.4f}, Accuracy: {b_acc0:.2f}%, Backdoor SR: {b_bsr0:.2f}%")
 
-        for round_idx in rounds_to_process:
-            print(f"\n--- Hybrid Round {round_idx} [{self.hybrid_branch}] ---")
+        # Algorithm 2 uses t = 1..R, even when replaying sparse historical rounds.
+        for step, round_idx in enumerate(rounds_to_process, start=1):
+            print(f"\n--- Hybrid step {step}/{len(rounds_to_process)} (history index {round_idx}) ---")
 
-            # ========== 客户端侧分支一步 ==========
-            try:
-                starting_global = current_branch_weights or self.branch.get_global_model_at_round(round_idx)
-                remaining_client_models = [copy.deepcopy(starting_global) for _ in self.remaining_clients]
-                new_client_models = self.branch.train_clients_one_step(
-                    client_models=remaining_client_models,
-                    global_model=starting_global,
-                    train_loaders=self.train_loaders,
-                    lr=lr,
-                    epochs=local_epochs
-                )
-                sample_sizes = [len(loader.dataset) for loader in self.train_loaders]
-                aggregated_weights = fedavg(new_client_models, sample_sizes)
-                old_global_weights = self.branch.get_global_model_at_round(round_idx)
-
-                # 从历史中取旧客户端（若存在）
-                old_client_models = [
-                    self.client_updates_history[round_idx][cid]['weights']
-                    for cid in self.remaining_clients
-                    if round_idx in self.client_updates_history and cid in self.client_updates_history[round_idx]
-                ]
-                # FedEraser 校准
-                calibrated_weights = self.branch.unlearning_step_once(
-                    old_client_models, new_client_models, old_global_weights, aggregated_weights
-                ) if old_client_models else aggregated_weights
-                current_branch_weights = calibrated_weights
-
-            except Exception as e:
-                print(f"Error in FedEraser path at round {round_idx}: {e}")
-                continue
+            current_branch_weights = self.branch.replay_round(
+                round_idx, current_branch_weights, loaders, lr, local_epochs, first=(step == 1)
+            )
 
             # 将分支权重加载到临时模型以便评估
             current_branch_model = model_init(self.config).to(self.device)
             current_branch_model = set_model_weights(current_branch_model, current_branch_weights, self.device)
 
-            # (已修改) 评估客户端分支（在 85% 测试集上）
+            # 聚合前评估客户端分支
             print("[Client-Branch Evaluation before aggregation]")
             b_loss, b_acc, b_bsr = self._evaluate_performance(current_branch_model)
             print(f"ClientBranch -> Test Loss: {b_loss:.4f}, Accuracy: {b_acc:.2f}%, Backdoor Recall: {b_bsr:.2f}%")
@@ -346,8 +276,7 @@ class HybridEraser:
 
             # ========== KD 分支 ==========
             if self.kd_epochs_per_round > 0:
-                # 使用 KD 数据集（来自 unlearn_clients 的原始分片）
-                print(f"[KD] Using {len(self.kd_loader.dataset)} samples for knowledge distillation (from clean unlearn clients)")
+                print(f"[KD] Using {len(self.kd_loader.dataset)} samples for knowledge distillation")
 
                 self.student_model.train()
                 optimizer = optim.SGD(self.student_model.parameters(), lr=lr, momentum=0.9)
@@ -368,7 +297,7 @@ class HybridEraser:
                         loss.backward()
                         optimizer.step()
 
-                # (已修改) 评估 KD（在 85% 测试集上）
+                # 聚合前评估 KD 分支
                 print("[KD Evaluation before aggregation]")
                 kd_test_loss, kd_test_acc, kd_backdoor_sr = self._evaluate_performance(self.student_model)
                 print(f"KD -> Test Loss: {kd_test_loss:.4f}, Accuracy: {kd_test_acc:.2f}%, Backdoor Recall: {kd_backdoor_sr:.2f}%")
@@ -378,50 +307,41 @@ class HybridEraser:
                 self.history['kd_accuracy'].append(kd_test_acc)
                 self.history['kd_backdoor_success_rate'].append(kd_backdoor_sr)
 
-            # ========== 动态/按准确率 Alpha 聚合 ==========
-            if self.kd_epochs_per_round > 0 and self.aggregation_interval > 0 and (round_idx + 1) % self.aggregation_interval == 0:
-                current_alpha = self.aggregation_alpha  # 默认
-                
-                # 只要需要基于准确率的信息（动态 or 仅准确率聚合），就计算一次验证集准确率
-                fed_acc_val = None
-                kd_acc_val = None
+                # Algorithm 2, line 6. The controller advances even between fusions.
+                current_alpha = self.aggregation_alpha
+                fed_acc_val = kd_acc_val = None
                 if self.use_dynamic_alpha or self.accuracy_only_agg:
-                    print("[Validation] Measuring Fed/KD accuracy on 5% val set for aggregation...")
-                    _, fed_acc_val, _ = self._evaluate_performance(current_branch_model, loader=self.val_loader)
-                    _, kd_acc_val, _ = self._evaluate_performance(self.student_model, loader=self.val_loader)
+                    fed_acc_val, kd_acc_val = self._validation_accuracies(current_branch_model, self.student_model)
+                    if self.accuracy_only_agg:
+                        current_alpha = fed_acc_val / (fed_acc_val + kd_acc_val + 1e-9)
+                    else:
+                        current_alpha = self._compute_dynamic_alpha(step, fed_acc_val, kd_acc_val)
+                self.history['alpha'].append(current_alpha)
+                self.history['fed_val_accuracy'].append(fed_acc_val)
+                self.history['kd_val_accuracy'].append(kd_acc_val)
+
+                # Lines 7–16. One fusion path covers both periodic and terminal steps.
+                if step % self.aggregation_interval != 0 and step != len(rounds_to_process):
+                    continue
+                combined_weights = self._aggregate_weights(
+                    current_branch_weights, get_model_weights(self.student_model), current_alpha
+                )
                 
-                if self.accuracy_only_agg:
-                    # 仅用“老”的按准确率聚合策略（比例分配）
-                    denom = float(fed_acc_val) + float(kd_acc_val) + 1e-9
-                    current_alpha = float(fed_acc_val) / denom
-                    print(f"[Accuracy-Only Aggregation][ratio] fed_acc={fed_acc_val:.2f}%, kd_acc={kd_acc_val:.2f}% -> alpha={current_alpha:.4f}")
-                elif self.use_dynamic_alpha:
-                    print("[Dynamic Alpha] Calculating optimal alpha using 5% validation set (accuracy-based)...")
-                    current_alpha = self._compute_dynamic_alpha(round_idx, fed_acc_val, kd_acc_val)
-                
-                fed_weights = current_branch_weights
-                kd_weights = get_model_weights(self.student_model)
-                
-                # (已修改) 使用 current_alpha
-                combined_weights = self._aggregate_weights(fed_weights, kd_weights, current_alpha)
-                
-                # 同步合并后的权重到两侧分支
+                policy = replay_bn_policy(self.config)
+                if policy == "pooled_refresh" and any(is_bn_buffer(k) for k in combined_weights):
+                    self.branch.refresh_replay_bn(combined_weights, loaders)
                 current_branch_weights = combined_weights
                 current_branch_model = set_model_weights(current_branch_model, combined_weights, self.device)
-                self.student_model = set_model_weights(self.student_model, combined_weights, self.device)
-                
-                # 聚合后重估 BN 统计：仅在第一次聚合且开启时执行一次
-                if self.reestimate_bn and not self._bn_reestimated_once:
-                    prefer_loader = self.train_loaders[0] if self.train_loaders else self.val_loader
-                    self._reestimate_bn_stats(current_branch_model, prefer_loader, max_batches=50)
-                    self._reestimate_bn_stats(self.student_model, prefer_loader, max_batches=50)
-                    self._bn_reestimated_once = True
-                
-                print(f"[Aggregation] Combined Client-Branch and KD models at round {round_idx} with alpha={current_alpha:.2f}")
- 
-                # (已修改) 最终评估在 85% 测试集上进行
+                student_params = combined_weights if policy != "frozen" else {
+                    k: v for k, v in combined_weights.items() if not is_bn_buffer(k)
+                }
+                set_model_weights(self.student_model, student_params, self.device)
+                if policy == "client_average" and any(is_bn_buffer(k) for k in combined_weights):
+                    print(f"[BN] Fused client and student buffers at step {step}")
+
+                print(f"[Aggregation] Fused step {step} with alpha={current_alpha:.4f}")
                 test_loss, test_acc, backdoor_sr = self._evaluate_performance(current_branch_model)
-                print(f"[Aggregation Evaluation] Round {round_idx}: Test Loss = {test_loss:.4f}, Test Accuracy = {test_acc:.2f}%, Backdoor Recall = {backdoor_sr:.2f}%")
+                print(f"[Aggregation Evaluation] Step {step}: Test Loss = {test_loss:.4f}, Test Accuracy = {test_acc:.2f}%, Backdoor Recall = {backdoor_sr:.2f}%")
  
                 self.history['round'].append(round_idx)
                 self.history['test_loss'].append(test_loss)
@@ -429,53 +349,16 @@ class HybridEraser:
                 self.history['backdoor_success_rate'].append(backdoor_sr)
                 # 同步保存到 agg_* 便于导出
                 self.history['agg_round'].append(round_idx)
+                self.history['agg_step'].append(step)
+                self.history['agg_alpha'].append(current_alpha)
                 self.history['agg_loss'].append(test_loss)
                 self.history['agg_accuracy'].append(test_acc)
                 self.history['agg_backdoor_success_rate'].append(backdoor_sr)
  
         # 可选：导出 Excel
         if output_excel_path:
-            try:
-                import pandas as pd
-                output_excel_path = resolve_output_path(output_excel_path)
-                os.makedirs(os.path.dirname(output_excel_path) or ".", exist_ok=True)
-                with pd.ExcelWriter(output_excel_path, engine="openpyxl") as writer:
-                    # Fed 分支（聚合前）
-                    df_fed = pd.DataFrame({
-                        "Round": self.history['fed_round'],
-                        "Test Loss": self.history['fed_loss'],
-                        "Test Accuracy (%)": self.history['fed_accuracy'],
-                        "Backdoor Success Rate (%)": self.history['fed_backdoor_success_rate'],
-                    })
-                    df_fed.to_excel(writer, index=False, sheet_name="Hybrid_FedBranch")
-                    # KD 分支（聚合前）
-                    df_kd = pd.DataFrame({
-                        "Round": self.history['kd_round'],
-                        "Test Loss": self.history['kd_loss'],
-                        "Test Accuracy (%)": self.history['kd_accuracy'],
-                        "Backdoor Success Rate (%)": self.history['kd_backdoor_success_rate'],
-                    })
-                    df_kd.to_excel(writer, index=False, sheet_name="Hybrid_KD")
-                    # 聚合后
-                    df_agg = pd.DataFrame({
-                        "Round": self.history['agg_round'],
-                        "Test Loss": self.history['agg_loss'],
-                        "Test Accuracy (%)": self.history['agg_accuracy'],
-                        "Backdoor Success Rate (%)": self.history['agg_backdoor_success_rate'],
-                    })
-                    df_agg.to_excel(writer, index=False, sheet_name="Hybrid_Aggregation")
-                    # 配置快照
-                    try:
-                        df_cfg = pd.DataFrame({
-                            "Key": list(self.config.keys()),
-                            "Value": [self.config[k] for k in self.config.keys()]
-                        })
-                        df_cfg.to_excel(writer, index=False, sheet_name="Config")
-                    except Exception:
-                        pass
-                print(f"[HybridEraser] Results saved to {output_excel_path}")
-            except Exception as e:
-                print(f"[HybridEraser] Failed to save Excel: {e}")
+            from results_export import write_results_excel
+            write_results_excel(output_excel_path, config=self.config, hybrid_history=self.history)
 
         return current_branch_model, self.history
 
@@ -546,7 +429,7 @@ class HybridEraser:
 
         # --- Smooth and clamp per-step change ---
         alpha_smoothed = smooth * float(self._dyn_prev_alpha) + (1.0 - smooth) * alpha_target
-        # Limit change per aggregation to avoid jumps
+        # Limit change per replay step to avoid jumps
         low = float(self._dyn_prev_alpha) - max_step
         high = float(self._dyn_prev_alpha) + max_step
         alpha_new = float(np.clip(alpha_smoothed, low, high))
@@ -567,7 +450,8 @@ def run_hybrid_unlearning(config, train_loaders, test_loader, val_loader, kd_loa
     """ 接受外部准备好的 test_loader, val_loader, kd_loader """
     
     # 数据已经在主notebook中分割好了，直接使用传入的loader
-    print(f"[Data Split] Using provided data: test={len(test_loader.dataset)}, kd={len(kd_loader.dataset)}, val={len(val_loader.dataset)}")
+    val_size = len(val_loader.dataset) if val_loader is not None else 0
+    print(f"[Data Split] Using provided data: test={len(test_loader.dataset)}, kd={len(kd_loader.dataset)}, val={val_size}")
 
     # 2. 初始化 HybridEraser。
     hybrid = HybridEraser(
@@ -575,6 +459,7 @@ def run_hybrid_unlearning(config, train_loaders, test_loader, val_loader, kd_loa
         history_path=config["history_path"],
         config=config,
         device=next(global_model.parameters()).device,
+        init_state_dict=global_model.state_dict(),
         kd_epochs_per_round=config.get("hybrid_kd_epochs_per_round", 2),
         aggregation_interval=config.get("aggregation_interval", 5),
         aggregation_alpha=config.get("aggregation_alpha", 0.5),

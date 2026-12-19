@@ -1,22 +1,16 @@
+import pickle
+import time
+from typing import Dict, List, Optional
+
+import numpy as np
 import torch
 import torch.nn.functional as F
-import torch.nn as nn
 import torch.optim as optim
-import argparse
-from torch.utils.data import DataLoader, Dataset
-import copy
-from sklearn.metrics import accuracy_score
-import numpy as np
-import time
-import os
-import pickle
-from typing import Dict, List, Tuple, Any, Optional
 
-# 项目结构导入
-from fedavg import fedavg, get_model_weights, set_model_weights
+from backdoor import backdoor_eval_kwargs, evaluate_backdoor
+from fedavg import get_model_weights
 from model import model_init
-from data_preprocess import get_partitioned_data
-from backdoor import BackdoorAttack, evaluate_backdoor
+
 
 def subtract_model(model_path: str,
                    clients_to_remove: List[int],
@@ -130,7 +124,8 @@ def knowledge_distillation(teacher_model, student_model, train_loader, test_load
     temperature = config.get("kd_temperature")
     alpha = config.get("kd_alpha")
     epochs = config.get("kd_epochs")
-    lr = config.get("kd_lr", config["lr"])
+    lr = config["kd_lr"] if "kd_lr" in config else config["lr"]
+    backdoor_args = backdoor_eval_kwargs(config)
 
     optimizer = optim.SGD(student_model.parameters(), lr=lr, momentum=0.9)
 
@@ -154,12 +149,7 @@ def knowledge_distillation(teacher_model, student_model, train_loader, test_load
                 checksum += float(np.sum(v.astype(np.float64)))
         print(f"[Debug][KD] Student init checksum: {checksum:.6e}")
         base_loss, base_acc = evaluate_model(student_model, test_loader, device)
-        base_bsr = evaluate_backdoor(
-            student_model, test_loader, device,
-            trigger_pattern=config.get("backdoor_pattern"),
-            trigger_size=config.get("backdoor_size"),
-            target_label=config.get("backdoor_target")
-        )
+        base_bsr = evaluate_backdoor(student_model, test_loader, device, **backdoor_args)
         print(f"[KD Baseline Preview] Test Loss: {base_loss:.4f}, Accuracy: {base_acc:.2f}%, Backdoor SR: {base_bsr:.2f}%")
 
     # Debug-only: if enabled, print baseline once and continue training
@@ -199,18 +189,7 @@ def knowledge_distillation(teacher_model, student_model, train_loader, test_load
         test_loss, test_accuracy = evaluate_model(student_model, test_loader, device)
         epoch_time = time.time() - epoch_start_time
 
-        trigger_pattern = config.get("backdoor_pattern")
-        trigger_size = config.get("backdoor_size")
-        target_label = config.get("backdoor_target")
-
-        backdoor_sr = evaluate_backdoor(
-            student_model,
-            test_loader,
-            device,
-            trigger_pattern=trigger_pattern,
-            trigger_size=trigger_size,
-            target_label=target_label
-        )
+        backdoor_sr = evaluate_backdoor(student_model, test_loader, device, **backdoor_args)
 
         history['epoch'].append(epoch + 1)
         history['train_loss'].append(avg_loss)

@@ -1,11 +1,10 @@
-import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from torchvision import models
 
 # === MODEL CONFIGURATION ===
 DATASET = 'cifar10'         # 'mnist' | 'fashion_mnist' | 'cifar10' | 'cifar100' | 'emnist_balanced' | 'emnist_byclass'
-MODEL_NAME = 'resnet18'     # 'net_mnist' | 'resnet18' | 'resnet34' | 'resnet50' | 'resnet101' | 'resnet152' | 'vgg18'
+MODEL_NAME = 'resnet18'     # 'net_mnist' | 'resnet18' | 'resnet34' | 'resnet50' | 'resnet101' | 'resnet152'
 
 
 # === utils: map dataset -> (num_classes, input_channels) ===
@@ -35,29 +34,13 @@ def model_init(config):
 
     num_classes, input_channels = _dataset_spec(dataset)
 
-    # 灰度系数据集（MNIST/EMNIST/FMNIST）
-    if dataset.lower() in ['mnist', 'fashion_mnist', 'emnist_balanced', 'emnist-balanced',
-                           'emnist_byclass', 'emnist-byclass', 'emnist-by-class']:
-        if model_name == 'net_mnist':
-            return Net_mnist(num_classes=num_classes)
-        elif model_name.startswith('resnet'):
-            return load_resnet(model_name, input_channels=input_channels, num_classes=num_classes)
-        elif model_name == 'vgg18':
-            return load_vgg18(input_channels=input_channels, num_classes=num_classes)
-        else:
-            raise ValueError(f"Unsupported model '{model_name}' for dataset '{dataset}'")
-
-    # RGB 数据集（CIFAR10/100）
-    elif dataset.lower() in ['cifar10', 'cifar100', 'svhn']:
-        if model_name == 'vgg18':
-            return load_vgg18(input_channels=input_channels, num_classes=num_classes)
-        elif model_name.startswith('resnet'):
-            return load_resnet(model_name, input_channels=input_channels, num_classes=num_classes)
-        else:
-            raise ValueError(f"Unsupported model '{model_name}' for dataset '{dataset}'")
-
-    else:
-        raise ValueError(f"Unsupported dataset '{dataset}'")
+    if model_name == 'net_mnist' and input_channels == 1:
+        return Net_mnist(num_classes=num_classes)
+    if model_name.startswith('resnet'):
+        return load_resnet(model_name, input_channels=input_channels, num_classes=num_classes)
+    if model_name == 'vgg18':
+        raise ValueError("Unsupported model 'vgg18'. Torchvision does not provide VGG-18.")
+    raise ValueError(f"Unsupported model '{model_name}' for dataset '{dataset}'")
 
 
 # === NET_MNIST ===
@@ -97,15 +80,4 @@ def load_resnet(name, input_channels=3, num_classes=10):
     # CIFAR/MNIST/EMNIST-friendly: 小卷积核 + 去掉 maxpool
     model.conv1 = nn.Conv2d(input_channels, 64, kernel_size=3, stride=1, padding=1, bias=False)
     model.maxpool = nn.Identity()
-    return model
-
-
-# === LOAD VGG18 ===
-def load_vgg18(input_channels=3, num_classes=10):
-    model = models.vgg18(weights=None)
-    if input_channels != 3:
-        features = list(model.features)
-        features[0] = nn.Conv2d(input_channels, 64, kernel_size=3, padding=1)
-        model.features = nn.Sequential(*features)
-    model.classifier[6] = nn.Linear(4096, num_classes)
     return model

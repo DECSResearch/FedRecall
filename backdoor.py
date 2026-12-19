@@ -1,12 +1,29 @@
 import random
-import torch
-import numpy as np
-from torch.utils.data import Dataset, TensorDataset
 
-# === BackdoorTransform (不变) ===
-# 这个类保持不变，它负责在给定的Tensor上应用触发器
+import torch
+from torch.utils.data import Dataset
+
+
+def backdoor_eval_kwargs(config):
+    """Use the same trigger geometry and dataset normalization for every method."""
+    return {
+        "trigger_pattern": config.get("backdoor_pattern", "square"),
+        "trigger_size": config.get("backdoor_size", 5),
+        "target_label": config.get("backdoor_target", 7),
+        "dataset_name": config.get("dataset"),
+        "trigger_color": "white",
+    }
+
+
 class BackdoorTransform:
+    _patterns = (
+        "square", "cross", "dba_dice4_all", "dba_dice6_all",
+        *(f"dba_dice6_bar{i}" for i in range(1, 7)),
+    )
+
     def __init__(self, trigger_pattern='square', trigger_size=5, dataset_name: str = None, trigger_color: str = 'white'):
+        if trigger_pattern not in self._patterns:
+            raise ValueError(f"Unsupported trigger pattern {trigger_pattern!r}")
         self.trigger_pattern = trigger_pattern
         self.trigger_size = trigger_size
         self.dataset_name = (dataset_name or '').lower() if isinstance(dataset_name, str) else None
@@ -36,6 +53,20 @@ class BackdoorTransform:
             return torch.tensor([1.0, 0.0, 0.0])
         # default to white
         return torch.tensor([1.0, 1.0, 1.0])
+
+    def batch(self, images, device):
+        """Apply the same trigger as __call__ with one transfer per group."""
+        if self.trigger_pattern != "square":
+            return torch.stack([self(image.cpu()) for image in images]).to(device)
+        # A square is a constant patch. Reuse the single-image definition for
+        # its exact colour, offset, dimensions and normalization.
+        patch = self(torch.zeros_like(images[0], device="cpu"))
+        size = self.trigger_size
+        h, w = images.shape[-2:]
+        ys, xs = slice(h - size - 2, h - 2), slice(w - size - 2, w - 2)
+        out = images.to(device, copy=True, non_blocking=True)
+        out[:, :, ys, xs] = patch[:, ys, xs].to(device, non_blocking=True)
+        return out
 
     def __call__(self, img):
         # 期望 img 是 torch.Tensor，形状为 (C, H, W)
@@ -280,7 +311,6 @@ def evaluate_backdoor(model, test_loader, device, trigger_pattern='square', trig
 
     with torch.no_grad():
         for data, target in test_loader:
-            data, target = data.to(device), target.to(device)
 
             # 1. 非目标样本 (用于计算 BDSR / Recall)
             non_target_mask = (target != target_label)
@@ -290,7 +320,7 @@ def evaluate_backdoor(model, test_loader, device, trigger_pattern='square', trig
                 
                 # 动态构造带触发器的对抗性样本
                 # (注意: attack.transform 是 BackdoorTransform 实例)
-                adv_data = torch.stack([attack.transform(img.cpu()).to(device) for img in non_target_data])
+                adv_data = attack.transform.batch(non_target_data, device)
                 pred = model(adv_data).argmax(dim=1)
                 TP += (pred == target_label).sum().item()
 
@@ -301,7 +331,7 @@ def evaluate_backdoor(model, test_loader, device, trigger_pattern='square', trig
                 total_target += target_data.shape[0]
                 
                 # 看看触发器是否会导致目标样本被错误分类（虽然它们已经是目标了）
-                adv_data_t = torch.stack([attack.transform(img.cpu()).to(device) for img in target_data])
+                adv_data_t = attack.transform.batch(target_data, device)
                 pred_t = model(adv_data_t).argmax(dim=1)
                 # FP 在这里定义为：被预测为目标的（应用触发器后）目标样本
                 FP += (pred_t == target_label).sum().item() 

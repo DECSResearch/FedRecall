@@ -3,6 +3,9 @@ from typing import Optional
 
 
 def _in_colab() -> bool:
+    # Batch workers already run in an isolated scenario directory, including on Colab.
+    if os.environ.get("FEDRECALL_BATCH") == "1":
+        return False
     try:
         # Colab presence heuristic
         return os.path.exists("/content")

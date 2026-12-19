@@ -37,6 +37,10 @@ def to_df_federaser(history: Dict) -> pd.DataFrame:
         "round_time": "Round Time (s)",
     }
     df = _df_from_series(history or {}, rename)
+    if not df.empty and df["Round"].iat[0] == -1:
+        # The initial baseline is step 0. Replay can select sparse training rounds.
+        df.insert(1, "Training Round", df["Round"] + 1)
+        df["Round"] = range(len(df))
     return df
 
 
@@ -99,7 +103,29 @@ def to_dfs_hybrid(history: Dict) -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFra
         "Test Accuracy (%)": _safe_list(agg_acc),
         "Backdoor Success Rate (%)": _safe_list(agg_bsr),
     })
+    if "agg_step" in hist:
+        # Algorithm 2 counts replay steps, which may skip original training rounds.
+        for frame in (df_fed, df_kd, df_agg):
+            frame.insert(1, "Training Round", frame["Round"] + 1)
+        df_fed["Round"] = range(1, len(df_fed) + 1)
+        df_kd["Round"] = range(1, len(df_kd) + 1)
+        df_agg["Round"] = hist["agg_step"]
+        df_agg["Alpha"] = hist["agg_alpha"]
     return df_fed, df_kd, df_agg
+
+
+def to_df_hybrid_alpha(history: Dict) -> pd.DataFrame:
+    """One row per KD/client update, whether or not it triggered fusion."""
+    steps = range(1, len(history["alpha"]) + 1)
+    fused = set(history["agg_step"])
+    return pd.DataFrame({
+        "Round": steps,
+        "Training Round": [i + 1 for i in history["kd_round"]],
+        "Fed Validation Accuracy (%)": history["fed_val_accuracy"],
+        "KD Validation Accuracy (%)": history["kd_val_accuracy"],
+        "Alpha": history["alpha"],
+        "Fused": [t in fused for t in steps],
+    })
 
 
 def write_results_excel(
@@ -122,6 +148,7 @@ def write_results_excel(
       - Hybrid_FedBranch
       - Hybrid_KD
       - Hybrid_Aggregation
+      - Hybrid_Alpha
       - Config
     """
     output_path = resolve_output_path(output_path)
@@ -163,6 +190,8 @@ def write_results_excel(
             df_h_fed.to_excel(writer, index=False, sheet_name="Hybrid_FedBranch")
             df_h_kd.to_excel(writer, index=False, sheet_name="Hybrid_KD")
             df_h_agg.to_excel(writer, index=False, sheet_name="Hybrid_Aggregation")
+            if hybrid_history.get("alpha"):
+                to_df_hybrid_alpha(hybrid_history).to_excel(writer, index=False, sheet_name="Hybrid_Alpha")
 
         # Config
         if config:
