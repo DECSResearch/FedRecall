@@ -1,0 +1,69 @@
+{
+  "metrics": {
+    "Train": {
+      "ACC": 75.02,
+      "BSR": 36.47777777777777
+    },
+    "Retrain": {
+      "ACC": 76.08,
+      "BSR": 1.4
+    },
+    "FedEraser": {
+      "ACC": 42.25,
+      "BSR": 0.7777777777777778
+    },
+    "FedRecover": {
+      "ACC": 55.18,
+      "BSR": 1.611111111111111
+    },
+    "KD": {
+      "ACC": 68.22,
+      "BSR": 1.177777777777778
+    },
+    "FedRecall": {
+      "ACC": 70.08,
+      "BSR": 1.622222222222222
+    }
+  },
+  "rows": {
+    "Train": 10,
+    "Retrain": 10,
+    "FedEraser": 11,
+    "FedRecover": 10,
+    "KD": 20,
+    "HybridEraser": 2,
+    "Hybrid_Alpha": 10,
+    "Config": 66,
+    "FedRecover_Cost": 16
+  },
+  "models": {
+    "Train": "models/cifar10_model.pth",
+    "Retrain": "retrained_model_clean_only.pth",
+    "FedEraser": "models/unlearned/federaser_cifar10.pth",
+    "FedRecover": "models/unlearned/fedrecover_cifar10.pth",
+    "KD": "models/unlearned/kd_cifar10.pth",
+    "FedRecall": "models/unlearned/hybrideraser_cifar10.pth"
+  },
+  "id": "E3-02",
+  "paper_ids": [
+    "E3-02"
+  ],
+  "verified_utc": "2026-12-18T12:54:03.851998+00:00",
+  "sha256": {
+    "requested.json": "10490c163b12fa20cdb19603de130e71a837baebcedcc094b68d4607680f1380",
+    "parameters.json": "50f277716b9841884978ee2155c50305b039623c75b211ac7b8eb71f7d611bd1",
+    "environment.json": "212225417f22528ffa0b58e96c95b8007422cb20d133a2a46693038edc0e66b1",
+    "partitions.npz": "897c2c96ab0bd6fd77723f8b58f1fd116aece183a8c967155f2538beb5269bcb",
+    "run.log": "1316552d4d3ace1df929495358cfd9ff463ca4b2c9793cd0d6434684970f65b8",
+    "train_metrics.json": "54d998b44bc9f2c92aa6918d92477421aeb120a6c5de1c41e82ec77612a34f32",
+    "fedrecover.json": "2d01d108ca969ce43f1d4f16957868f7027225065d3136dd97bc34d885156103",
+    "runtime.json": "f00602b7caacc1a09229fae3318829f143b570443ee5085a88c7dec12142739b",
+    "results.xlsx": "b90a9ae5da1bf092a818b0c2c99e5d91ee88ea0dddd257a382e66d77b211039a",
+    "models/cifar10_model.pth": "9481eaf2bac9e518aa4ebd183251e75d3dad4bf5c05a2a889612a3d2531e9cb6",
+    "retrained_model_clean_only.pth": "e8a4bc1dfedd99c9f7cc707f37e6cce253662ad43dd4b21523c935fbe6f757f4",
+    "models/unlearned/federaser_cifar10.pth": "b696051c6ef9abc8715e16d8319231ee7eef49c201eddf0b16b1e5c0a916c65c",
+    "models/unlearned/fedrecover_cifar10.pth": "1a1fb741b4c589bdb5a3a700e5fbcab2b493c7b4cca97d28dd3b9e9172a9ca5a",
+    "models/unlearned/kd_cifar10.pth": "9989e5775e745abf9e4bd3bd3cdc9df4bd0f1bae3d6c3b41b383292e0e175761",
+    "models/unlearned/hybrideraser_cifar10.pth": "b59f9427edc413cb564640e09cee5d17f16cca84a2a7478bc6bf1a01974e2f89"
+  }
+}

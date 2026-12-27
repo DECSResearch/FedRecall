@@ -1,0 +1,994 @@
+{
+  "version": 5,
+  "modified_utc": "2025-12-09T06:41:59.624Z",
+  "bytes": 161865,
+  "sha256": "f1abe6d53edbcbef9d7b5155716103b05c3dc5755d798b0f9e5cb874d9f98f21",
+  "saved_config": {
+    "dataset": "emnist_balanced",
+    "model_name": "resnet18",
+    "num_clients": 50,
+    "batch_size": 128,
+    "partition_type": "non-iid",
+    "epochs": 10,
+    "rounds": 10,
+    "lr": 0.01,
+    "momentum": 0.9,
+    "save_dir": "./models",
+    "history_dir": "./fl_history",
+    "backdoor_client": 0,
+    "backdoor_target": 7,
+    "backdoor_ratio": 0.3,
+    "backdoor_pattern": "square",
+    "backdoor_size": 5,
+    "backdoor_config": {
+      "0": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      },
+      "1": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      },
+      "2": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      },
+      "3": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      },
+      "4": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      },
+      "5": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      },
+      "6": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      },
+      "7": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      },
+      "8": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      },
+      "9": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      }
+    },
+    "unlearn_method": "all",
+    "unlearn_clients": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "federaser_epochs": 2,
+    "federaser_max_rounds": 40,
+    "fedrecover_warmup_rounds": 1,
+    "fedrecover_correction_period": 5,
+    "fedrecover_final_tuning_rounds": 1,
+    "fedrecover_buffer_size": 5,
+    "fedrecover_abnorm_threshold": 40,
+    "fedrecover_specific_rounds": null,
+    "fedrecover_epochs": 5,
+    "kd_epochs": 20,
+    "kd_temperature": 0.5,
+    "kd_lr": 0.01,
+    "kd_alpha": 1,
+    "kd_clean_clients": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "hybrid_branch": "federaser+kd",
+    "hybrid_kd_epochs_per_round": 2,
+    "hybrid_aggregation_interval": 1,
+    "retrain_rounds": 10,
+    "perform_retrain": true,
+    "skip_training": false,
+    "model_path": "./models/mnist_model.pth",
+    "history_path": "./fl_history/complete_history_r0-r9.pkl",
+    "cut_ratio": 1,
+    "dirichlet_alpha": 0.5,
+    "val_split_ratio": 0.05,
+    "kd_split_ratio": 0.05,
+    "debug_baseline_only": true
+  },
+  "observed_log": {
+    "environment_logged": {
+      "platform": "Google Colab",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "torch": "2.9.0+cu126",
+      "torch_cuda": "12.6",
+      "cuda_available": true,
+      "CUDA_LAUNCH_BLOCKING": "1",
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+      "num_workers": null
+    },
+    "data_logged": {
+      "dataset": "emnist_balanced",
+      "num_clients": 50,
+      "rounds": 10,
+      "validation_samples": 5640,
+      "validation_classes": 47,
+      "validation_samples_per_class": 120,
+      "test_samples": 18800,
+      "kd_samples": 20928,
+      "kd_client_ids": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "poisoned_client_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "unlearn_client_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "retained_clients": 40
+    },
+    "final": {
+      "Train": {
+        "step": 10,
+        "accuracy_pct": 84.32,
+        "bdsr_pct": 99.49,
+        "test_loss": 0.49
+      },
+      "FedEraser": {
+        "step": 10,
+        "accuracy_pct": 67.51,
+        "bdsr_pct": 0.44,
+        "test_loss": 1.47
+      },
+      "FedRecover": {
+        "step": 10,
+        "accuracy_pct": 84.06,
+        "bdsr_pct": 0.03,
+        "test_loss": 0.5665
+      },
+      "KD": {
+        "step": 20,
+        "accuracy_pct": 83.54,
+        "bdsr_pct": 0.23,
+        "test_loss": 0.5745
+      },
+      "HybridEraser": {
+        "step": 10,
+        "accuracy_pct": 84.38,
+        "bdsr_pct": 0.2,
+        "test_loss": 0.5556
+      },
+      "Retrain": null
+    },
+    "stage_seconds_logged": {
+      "Train": 7987.4286,
+      "Retrain": null,
+      "FedEraser": 1067.78,
+      "FedRecover": 1972.63,
+      "KD": 368.54,
+      "HybridEraser": 1427.97
+    },
+    "series": {
+      "Train": [
+        {
+          "step": 1,
+          "raw_label": "Round 1",
+          "accuracy_pct": 6.51,
+          "bdsr_pct": 6.71,
+          "test_loss": 3.4966,
+          "line": 5
+        },
+        {
+          "step": 2,
+          "raw_label": "Round 2",
+          "accuracy_pct": 65.86,
+          "bdsr_pct": 5.43,
+          "test_loss": 1.149,
+          "line": 11
+        },
+        {
+          "step": 3,
+          "raw_label": "Round 3",
+          "accuracy_pct": 75.05,
+          "bdsr_pct": 9.61,
+          "test_loss": 0.8014,
+          "line": 17
+        },
+        {
+          "step": 4,
+          "raw_label": "Round 4",
+          "accuracy_pct": 77.63,
+          "bdsr_pct": 29.64,
+          "test_loss": 0.7105,
+          "line": 23
+        },
+        {
+          "step": 5,
+          "raw_label": "Round 5",
+          "accuracy_pct": 80.77,
+          "bdsr_pct": 58.42,
+          "test_loss": 0.5986,
+          "line": 29
+        },
+        {
+          "step": 6,
+          "raw_label": "Round 6",
+          "accuracy_pct": 80.45,
+          "bdsr_pct": 79.35,
+          "test_loss": 0.6115,
+          "line": 35
+        },
+        {
+          "step": 7,
+          "raw_label": "Round 7",
+          "accuracy_pct": 83.1,
+          "bdsr_pct": 92.11,
+          "test_loss": 0.5277,
+          "line": 41
+        },
+        {
+          "step": 8,
+          "raw_label": "Round 8",
+          "accuracy_pct": 84.02,
+          "bdsr_pct": 97.52,
+          "test_loss": 0.497,
+          "line": 47
+        },
+        {
+          "step": 9,
+          "raw_label": "Round 9",
+          "accuracy_pct": 84.32,
+          "bdsr_pct": 98.99,
+          "test_loss": 0.4921,
+          "line": 53
+        },
+        {
+          "step": 10,
+          "raw_label": "Round 10",
+          "accuracy_pct": 84.32,
+          "bdsr_pct": 99.49,
+          "test_loss": 0.49,
+          "line": 59
+        }
+      ],
+      "FedEraser": [
+        {
+          "step": 0,
+          "raw_label": "Round -1 (baseline)",
+          "accuracy_pct": 2.13,
+          "bdsr_pct": 0.0,
+          "test_loss": 4.3662,
+          "line": 11
+        },
+        {
+          "step": 1,
+          "raw_label": "Round 0",
+          "accuracy_pct": 8.47,
+          "bdsr_pct": 0.02,
+          "test_loss": 3.7392,
+          "line": 60
+        },
+        {
+          "step": 2,
+          "raw_label": "Round 1",
+          "accuracy_pct": 15.89,
+          "bdsr_pct": 0.26,
+          "test_loss": 3.5079,
+          "line": 108
+        },
+        {
+          "step": 3,
+          "raw_label": "Round 2",
+          "accuracy_pct": 24.13,
+          "bdsr_pct": 1.22,
+          "test_loss": 3.2685,
+          "line": 156
+        },
+        {
+          "step": 4,
+          "raw_label": "Round 3",
+          "accuracy_pct": 33.41,
+          "bdsr_pct": 1.49,
+          "test_loss": 3.0192,
+          "line": 204
+        },
+        {
+          "step": 5,
+          "raw_label": "Round 4",
+          "accuracy_pct": 41.36,
+          "bdsr_pct": 1.65,
+          "test_loss": 2.7229,
+          "line": 252
+        },
+        {
+          "step": 6,
+          "raw_label": "Round 5",
+          "accuracy_pct": 49.0,
+          "bdsr_pct": 1.04,
+          "test_loss": 2.4032,
+          "line": 300
+        },
+        {
+          "step": 7,
+          "raw_label": "Round 6",
+          "accuracy_pct": 53.89,
+          "bdsr_pct": 0.8,
+          "test_loss": 2.1202,
+          "line": 348
+        },
+        {
+          "step": 8,
+          "raw_label": "Round 7",
+          "accuracy_pct": 60.16,
+          "bdsr_pct": 0.64,
+          "test_loss": 1.8521,
+          "line": 396
+        },
+        {
+          "step": 9,
+          "raw_label": "Round 8",
+          "accuracy_pct": 63.99,
+          "bdsr_pct": 0.57,
+          "test_loss": 1.6507,
+          "line": 444
+        },
+        {
+          "step": 10,
+          "raw_label": "Round 9",
+          "accuracy_pct": 67.51,
+          "bdsr_pct": 0.44,
+          "test_loss": 1.47,
+          "line": 492
+        }
+      ],
+      "FedRecover": [
+        {
+          "step": 0,
+          "raw_label": "Baseline",
+          "accuracy_pct": 2.13,
+          "bdsr_pct": 0.0,
+          "test_loss": 4.3662,
+          "line": 499
+        },
+        {
+          "step": 1,
+          "raw_label": "Warmup 1/1",
+          "accuracy_pct": 82.54,
+          "bdsr_pct": 0.07,
+          "test_loss": 0.5685,
+          "line": 502
+        },
+        {
+          "step": 2,
+          "raw_label": "Round 2/10",
+          "accuracy_pct": 82.61,
+          "bdsr_pct": 0.07,
+          "test_loss": 0.5639,
+          "line": 505
+        },
+        {
+          "step": 3,
+          "raw_label": "Round 3/10",
+          "accuracy_pct": 82.72,
+          "bdsr_pct": 0.07,
+          "test_loss": 0.5595,
+          "line": 508
+        },
+        {
+          "step": 4,
+          "raw_label": "Round 4/10",
+          "accuracy_pct": 82.76,
+          "bdsr_pct": 0.07,
+          "test_loss": 0.5552,
+          "line": 511
+        },
+        {
+          "step": 5,
+          "raw_label": "Round 5/10",
+          "accuracy_pct": 83.6,
+          "bdsr_pct": 0.04,
+          "test_loss": 0.5538,
+          "line": 514
+        },
+        {
+          "step": 6,
+          "raw_label": "Round 6/10",
+          "accuracy_pct": 83.66,
+          "bdsr_pct": 0.04,
+          "test_loss": 0.5496,
+          "line": 517
+        },
+        {
+          "step": 7,
+          "raw_label": "Round 7/10",
+          "accuracy_pct": 83.73,
+          "bdsr_pct": 0.04,
+          "test_loss": 0.5456,
+          "line": 520
+        },
+        {
+          "step": 8,
+          "raw_label": "Round 8/10",
+          "accuracy_pct": 83.77,
+          "bdsr_pct": 0.04,
+          "test_loss": 0.5416,
+          "line": 523
+        },
+        {
+          "step": 9,
+          "raw_label": "Round 9/10",
+          "accuracy_pct": 83.85,
+          "bdsr_pct": 0.04,
+          "test_loss": 0.5377,
+          "line": 526
+        },
+        {
+          "step": 10,
+          "raw_label": "Final 1/1",
+          "accuracy_pct": 84.06,
+          "bdsr_pct": 0.03,
+          "test_loss": 0.5665,
+          "line": 529
+        }
+      ],
+      "KD": [
+        {
+          "step": 1,
+          "raw_label": "Epoch 1/20",
+          "accuracy_pct": 63.62,
+          "bdsr_pct": 0.51,
+          "test_loss": 1.8996,
+          "line": 540,
+          "bdsr_line": 538,
+          "train_loss": 0.5564
+        },
+        {
+          "step": 2,
+          "raw_label": "Epoch 2/20",
+          "accuracy_pct": 76.06,
+          "bdsr_pct": 0.49,
+          "test_loss": 1.2137,
+          "line": 544,
+          "bdsr_line": 542,
+          "train_loss": 0.1318
+        },
+        {
+          "step": 3,
+          "raw_label": "Epoch 3/20",
+          "accuracy_pct": 81.31,
+          "bdsr_pct": 0.38,
+          "test_loss": 0.9421,
+          "line": 548,
+          "bdsr_line": 546,
+          "train_loss": 0.0633
+        },
+        {
+          "step": 4,
+          "raw_label": "Epoch 4/20",
+          "accuracy_pct": 81.54,
+          "bdsr_pct": 0.26,
+          "test_loss": 0.8259,
+          "line": 552,
+          "bdsr_line": 550,
+          "train_loss": 0.0395
+        },
+        {
+          "step": 5,
+          "raw_label": "Epoch 5/20",
+          "accuracy_pct": 82.37,
+          "bdsr_pct": 0.26,
+          "test_loss": 0.7623,
+          "line": 556,
+          "bdsr_line": 554,
+          "train_loss": 0.0282
+        },
+        {
+          "step": 6,
+          "raw_label": "Epoch 6/20",
+          "accuracy_pct": 83.09,
+          "bdsr_pct": 0.23,
+          "test_loss": 0.6937,
+          "line": 560,
+          "bdsr_line": 558,
+          "train_loss": 0.0207
+        },
+        {
+          "step": 7,
+          "raw_label": "Epoch 7/20",
+          "accuracy_pct": 82.9,
+          "bdsr_pct": 0.26,
+          "test_loss": 0.6729,
+          "line": 564,
+          "bdsr_line": 562,
+          "train_loss": 0.0162
+        },
+        {
+          "step": 8,
+          "raw_label": "Epoch 8/20",
+          "accuracy_pct": 83.78,
+          "bdsr_pct": 0.27,
+          "test_loss": 0.6337,
+          "line": 568,
+          "bdsr_line": 566,
+          "train_loss": 0.0127
+        },
+        {
+          "step": 9,
+          "raw_label": "Epoch 9/20",
+          "accuracy_pct": 83.53,
+          "bdsr_pct": 0.25,
+          "test_loss": 0.6332,
+          "line": 572,
+          "bdsr_line": 570,
+          "train_loss": 0.0107
+        },
+        {
+          "step": 10,
+          "raw_label": "Epoch 10/20",
+          "accuracy_pct": 83.53,
+          "bdsr_pct": 0.23,
+          "test_loss": 0.6233,
+          "line": 576,
+          "bdsr_line": 574,
+          "train_loss": 0.0091
+        },
+        {
+          "step": 11,
+          "raw_label": "Epoch 11/20",
+          "accuracy_pct": 83.23,
+          "bdsr_pct": 0.24,
+          "test_loss": 0.6188,
+          "line": 580,
+          "bdsr_line": 578,
+          "train_loss": 0.008
+        },
+        {
+          "step": 12,
+          "raw_label": "Epoch 12/20",
+          "accuracy_pct": 83.61,
+          "bdsr_pct": 0.25,
+          "test_loss": 0.5933,
+          "line": 584,
+          "bdsr_line": 582,
+          "train_loss": 0.0072
+        },
+        {
+          "step": 13,
+          "raw_label": "Epoch 13/20",
+          "accuracy_pct": 83.27,
+          "bdsr_pct": 0.26,
+          "test_loss": 0.6078,
+          "line": 588,
+          "bdsr_line": 586,
+          "train_loss": 0.0065
+        },
+        {
+          "step": 14,
+          "raw_label": "Epoch 14/20",
+          "accuracy_pct": 83.5,
+          "bdsr_pct": 0.26,
+          "test_loss": 0.5949,
+          "line": 592,
+          "bdsr_line": 590,
+          "train_loss": 0.0059
+        },
+        {
+          "step": 15,
+          "raw_label": "Epoch 15/20",
+          "accuracy_pct": 83.55,
+          "bdsr_pct": 0.23,
+          "test_loss": 0.5891,
+          "line": 596,
+          "bdsr_line": 594,
+          "train_loss": 0.0056
+        },
+        {
+          "step": 16,
+          "raw_label": "Epoch 16/20",
+          "accuracy_pct": 83.14,
+          "bdsr_pct": 0.29,
+          "test_loss": 0.6023,
+          "line": 600,
+          "bdsr_line": 598,
+          "train_loss": 0.005
+        },
+        {
+          "step": 17,
+          "raw_label": "Epoch 17/20",
+          "accuracy_pct": 83.26,
+          "bdsr_pct": 0.19,
+          "test_loss": 0.5873,
+          "line": 604,
+          "bdsr_line": 602,
+          "train_loss": 0.0051
+        },
+        {
+          "step": 18,
+          "raw_label": "Epoch 18/20",
+          "accuracy_pct": 83.84,
+          "bdsr_pct": 0.22,
+          "test_loss": 0.5669,
+          "line": 608,
+          "bdsr_line": 606,
+          "train_loss": 0.0048
+        },
+        {
+          "step": 19,
+          "raw_label": "Epoch 19/20",
+          "accuracy_pct": 83.86,
+          "bdsr_pct": 0.21,
+          "test_loss": 0.5596,
+          "line": 612,
+          "bdsr_line": 610,
+          "train_loss": 0.0046
+        },
+        {
+          "step": 20,
+          "raw_label": "Epoch 20/20",
+          "accuracy_pct": 83.54,
+          "bdsr_pct": 0.23,
+          "test_loss": 0.5745,
+          "line": 616,
+          "bdsr_line": 614,
+          "train_loss": 0.0045
+        }
+      ],
+      "HybridEraser": [
+        {
+          "step": 0,
+          "raw_label": "Hybrid Baseline",
+          "accuracy_pct": 2.13,
+          "bdsr_pct": 0.0,
+          "test_loss": 4.3116,
+          "line": 627
+        },
+        {
+          "step": 1,
+          "raw_label": "Round 0",
+          "accuracy_pct": 39.23,
+          "bdsr_pct": 3.09,
+          "test_loss": 2.7959,
+          "line": 693,
+          "client_before_fusion": {
+            "accuracy_pct": 6.89,
+            "bdsr_pct": 0.29,
+            "test_loss": 3.7491,
+            "line": 676
+          },
+          "kd_before_fusion": {
+            "accuracy_pct": 77.6,
+            "bdsr_pct": 0.3,
+            "test_loss": 1.1888,
+            "line": 681
+          },
+          "validation": {
+            "client_accuracy_pct": 7.06,
+            "kd_accuracy_pct": 77.29,
+            "phase": 1.0,
+            "line": 688
+          },
+          "alpha": 0.41,
+          "alpha_line": 689
+        },
+        {
+          "step": 2,
+          "raw_label": "Round 1",
+          "accuracy_pct": 78.55,
+          "bdsr_pct": 0.26,
+          "test_loss": 1.2478,
+          "line": 759,
+          "client_before_fusion": {
+            "accuracy_pct": 71.86,
+            "bdsr_pct": 0.39,
+            "test_loss": 1.6881,
+            "line": 742
+          },
+          "kd_before_fusion": {
+            "accuracy_pct": 80.84,
+            "bdsr_pct": 0.18,
+            "test_loss": 0.9097,
+            "line": 747
+          },
+          "validation": {
+            "client_accuracy_pct": 71.97,
+            "kd_accuracy_pct": 80.85,
+            "phase": 0.882,
+            "line": 754
+          },
+          "alpha": 0.4757,
+          "alpha_line": 755
+        },
+        {
+          "step": 3,
+          "raw_label": "Round 2",
+          "accuracy_pct": 81.32,
+          "bdsr_pct": 0.22,
+          "test_loss": 0.9161,
+          "line": 825,
+          "client_before_fusion": {
+            "accuracy_pct": 79.66,
+            "bdsr_pct": 0.23,
+            "test_loss": 1.0291,
+            "line": 808
+          },
+          "kd_before_fusion": {
+            "accuracy_pct": 82.42,
+            "bdsr_pct": 0.17,
+            "test_loss": 0.8074,
+            "line": 813
+          },
+          "validation": {
+            "client_accuracy_pct": 80.09,
+            "kd_accuracy_pct": 82.18,
+            "phase": 0.779,
+            "line": 820
+          },
+          "alpha": 0.5354,
+          "alpha_line": 821
+        },
+        {
+          "step": 4,
+          "raw_label": "Round 3",
+          "accuracy_pct": 82.12,
+          "bdsr_pct": 0.2,
+          "test_loss": 0.7832,
+          "line": 891,
+          "client_before_fusion": {
+            "accuracy_pct": 81.82,
+            "bdsr_pct": 0.23,
+            "test_loss": 0.8118,
+            "line": 874
+          },
+          "kd_before_fusion": {
+            "accuracy_pct": 81.87,
+            "bdsr_pct": 0.14,
+            "test_loss": 0.7688,
+            "line": 879
+          },
+          "validation": {
+            "client_accuracy_pct": 81.77,
+            "kd_accuracy_pct": 82.3,
+            "phase": 0.687,
+            "line": 886
+          },
+          "alpha": 0.579,
+          "alpha_line": 887
+        },
+        {
+          "step": 5,
+          "raw_label": "Round 4",
+          "accuracy_pct": 82.8,
+          "bdsr_pct": 0.18,
+          "test_loss": 0.7143,
+          "line": 957,
+          "client_before_fusion": {
+            "accuracy_pct": 82.76,
+            "bdsr_pct": 0.2,
+            "test_loss": 0.711,
+            "line": 940
+          },
+          "kd_before_fusion": {
+            "accuracy_pct": 81.94,
+            "bdsr_pct": 0.21,
+            "test_loss": 0.7397,
+            "line": 945
+          },
+          "validation": {
+            "client_accuracy_pct": 82.91,
+            "kd_accuracy_pct": 82.29,
+            "phase": 0.607,
+            "line": 952
+          },
+          "alpha": 0.6095,
+          "alpha_line": 953
+        },
+        {
+          "step": 6,
+          "raw_label": "Round 5",
+          "accuracy_pct": 83.6,
+          "bdsr_pct": 0.21,
+          "test_loss": 0.6474,
+          "line": 1023,
+          "client_before_fusion": {
+            "accuracy_pct": 83.59,
+            "bdsr_pct": 0.22,
+            "test_loss": 0.6444,
+            "line": 1006
+          },
+          "kd_before_fusion": {
+            "accuracy_pct": 82.85,
+            "bdsr_pct": 0.2,
+            "test_loss": 0.6726,
+            "line": 1011
+          },
+          "validation": {
+            "client_accuracy_pct": 83.56,
+            "kd_accuracy_pct": 83.26,
+            "phase": 0.535,
+            "line": 1018
+          },
+          "alpha": 0.6281,
+          "alpha_line": 1019
+        },
+        {
+          "step": 7,
+          "raw_label": "Round 6",
+          "accuracy_pct": 84.0,
+          "bdsr_pct": 0.2,
+          "test_loss": 0.6124,
+          "line": 1089,
+          "client_before_fusion": {
+            "accuracy_pct": 84.07,
+            "bdsr_pct": 0.21,
+            "test_loss": 0.609,
+            "line": 1072
+          },
+          "kd_before_fusion": {
+            "accuracy_pct": 83.52,
+            "bdsr_pct": 0.18,
+            "test_loss": 0.6326,
+            "line": 1077
+          },
+          "validation": {
+            "client_accuracy_pct": 83.94,
+            "kd_accuracy_pct": 83.4,
+            "phase": 0.472,
+            "line": 1084
+          },
+          "alpha": 0.6385,
+          "alpha_line": 1085
+        },
+        {
+          "step": 8,
+          "raw_label": "Round 7",
+          "accuracy_pct": 83.98,
+          "bdsr_pct": 0.16,
+          "test_loss": 0.6007,
+          "line": 1155,
+          "client_before_fusion": {
+            "accuracy_pct": 84.22,
+            "bdsr_pct": 0.17,
+            "test_loss": 0.5839,
+            "line": 1138
+          },
+          "kd_before_fusion": {
+            "accuracy_pct": 82.91,
+            "bdsr_pct": 0.21,
+            "test_loss": 0.6502,
+            "line": 1143
+          },
+          "validation": {
+            "client_accuracy_pct": 84.18,
+            "kd_accuracy_pct": 82.84,
+            "phase": 0.417,
+            "line": 1150
+          },
+          "alpha": 0.6433,
+          "alpha_line": 1151
+        },
+        {
+          "step": 9,
+          "raw_label": "Round 8",
+          "accuracy_pct": 84.3,
+          "bdsr_pct": 0.17,
+          "test_loss": 0.5733,
+          "line": 1221,
+          "client_before_fusion": {
+            "accuracy_pct": 84.62,
+            "bdsr_pct": 0.2,
+            "test_loss": 0.5607,
+            "line": 1204
+          },
+          "kd_before_fusion": {
+            "accuracy_pct": 83.31,
+            "bdsr_pct": 0.15,
+            "test_loss": 0.6142,
+            "line": 1209
+          },
+          "validation": {
+            "client_accuracy_pct": 84.38,
+            "kd_accuracy_pct": 83.21,
+            "phase": 0.368,
+            "line": 1216
+          },
+          "alpha": 0.6431,
+          "alpha_line": 1217
+        },
+        {
+          "step": 10,
+          "raw_label": "Round 9",
+          "accuracy_pct": 84.38,
+          "bdsr_pct": 0.2,
+          "test_loss": 0.5556,
+          "line": 1287,
+          "client_before_fusion": {
+            "accuracy_pct": 84.75,
+            "bdsr_pct": 0.21,
+            "test_loss": 0.5421,
+            "line": 1270
+          },
+          "kd_before_fusion": {
+            "accuracy_pct": 83.35,
+            "bdsr_pct": 0.22,
+            "test_loss": 0.5991,
+            "line": 1275
+          },
+          "validation": {
+            "client_accuracy_pct": 84.68,
+            "kd_accuracy_pct": 83.74,
+            "phase": 0.325,
+            "line": 1282
+          },
+          "alpha": 0.6395,
+          "alpha_line": 1283
+        }
+      ],
+      "Retrain": []
+    }
+  }
+}

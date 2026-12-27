@@ -1,0 +1,35 @@
+{
+  "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+  "torch": "2.12.1+cu130",
+  "cuda": "13.0",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "torchvision": "0.27.1+cu130",
+  "numpy": "2.4.6",
+  "sklearn": "1.10.0",
+  "pandas": "3.1.2",
+  "deterministic": true,
+  "cublas": ":4096:8",
+  "tf32": false,
+  "data_workers": 8,
+  "intraop": 6,
+  "partition_signature": "a82035f713fdd5a1dacd57c313482a0a28b2b2f02ff2d438901cb4e8028a4095",
+  "client_samples": [
+    3456,
+    8145,
+    7334,
+    4019,
+    5278,
+    4281,
+    4318,
+    5876,
+    7010,
+    7283
+  ],
+  "kd_clients": [
+    2,
+    3
+  ],
+  "kd_samples": 11353,
+  "test_samples": 10000,
+  "val_samples": 3000
+}

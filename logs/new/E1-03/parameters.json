@@ -1,0 +1,151 @@
+{
+  "seed": 42,
+  "dataset": "mnist",
+  "model_name": "resnet18",
+  "num_clients": 50,
+  "batch_size": 128,
+  "partition_type": "non-iid",
+  "epochs": 5,
+  "rounds": 10,
+  "lr": 0.01,
+  "momentum": 0.9,
+  "save_dir": "./models",
+  "history_dir": "./fl_history",
+  "backdoor_client": 0,
+  "backdoor_target": 7,
+  "backdoor_ratio": 0.3,
+  "backdoor_pattern": "square",
+  "backdoor_size": 5,
+  "backdoor_config": {
+    "0": {
+      "target_label": 7,
+      "poison_ratio": 0.3,
+      "trigger_pattern": "square",
+      "trigger_size": 5
+    },
+    "1": {
+      "target_label": 7,
+      "poison_ratio": 0.3,
+      "trigger_pattern": "square",
+      "trigger_size": 5
+    },
+    "2": {
+      "target_label": 7,
+      "poison_ratio": 0.3,
+      "trigger_pattern": "square",
+      "trigger_size": 5
+    },
+    "3": {
+      "target_label": 7,
+      "poison_ratio": 0.3,
+      "trigger_pattern": "square",
+      "trigger_size": 5
+    },
+    "4": {
+      "target_label": 7,
+      "poison_ratio": 0.3,
+      "trigger_pattern": "square",
+      "trigger_size": 5
+    },
+    "5": {
+      "target_label": 7,
+      "poison_ratio": 0.3,
+      "trigger_pattern": "square",
+      "trigger_size": 5
+    },
+    "6": {
+      "target_label": 7,
+      "poison_ratio": 0.3,
+      "trigger_pattern": "square",
+      "trigger_size": 5
+    },
+    "7": {
+      "target_label": 7,
+      "poison_ratio": 0.3,
+      "trigger_pattern": "square",
+      "trigger_size": 5
+    },
+    "8": {
+      "target_label": 7,
+      "poison_ratio": 0.3,
+      "trigger_pattern": "square",
+      "trigger_size": 5
+    },
+    "9": {
+      "target_label": 7,
+      "poison_ratio": 0.3,
+      "trigger_pattern": "square",
+      "trigger_size": 5
+    }
+  },
+  "unlearn_method": "all",
+  "unlearn_clients": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "federaser_epochs": 1,
+  "federaser_max_rounds": 40,
+  "unlearn_interval": 1,
+  "bn_policy": "client_average",
+  "fedrecover_epochs": 2,
+  "fedrecover_warmup_rounds": 3,
+  "fedrecover_correction_period": 5,
+  "fedrecover_final_tuning_rounds": 1,
+  "fedrecover_buffer_size": 2,
+  "fedrecover_tolerance": 1e-06,
+  "fedrecover_abnorm_threshold": null,
+  "fedrecover_specific_rounds": null,
+  "fedrecover_max_rounds": null,
+  "kd_epochs": 10,
+  "kd_temperature": 0.5,
+  "kd_lr": 0.01,
+  "kd_alpha": 1.0,
+  "kd_clean_clients": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "hybrid_branch": "federaser+kd",
+  "hybrid_kd_epochs_per_round": 2,
+  "hybrid_aggregation_interval": 5,
+  "retrain_rounds": 10,
+  "perform_retrain": true,
+  "skip_training": false,
+  "model_path": null,
+  "history_path": null,
+  "dirichlet_alpha": 0.5,
+  "val_split_ratio": 0.05,
+  "debug_baseline_only": true,
+  "num_workers": 8,
+  "data_dir": "<workspace>/mnist-cache",
+  "aggregation_interval": 5,
+  "use_dynamic_alpha": true,
+  "aggregation_alpha": 0.5,
+  "dynamic_alpha_beta": 0.7,
+  "dynamic_alpha_window": 5,
+  "dynamic_alpha_tau": 8,
+  "dynamic_alpha_base_sensitivity": 0.6,
+  "dynamic_alpha_trend_weight": 0.25,
+  "dynamic_alpha_trend_scale": 4.0,
+  "dynamic_alpha_smooth": 0.8,
+  "dynamic_alpha_min": 0.05,
+  "dynamic_alpha_max": 0.95,
+  "dynamic_alpha_max_step": 0.2,
+  "dynamic_alpha_gain": 1.5,
+  "dynamic_alpha_bias": 0.0
+}

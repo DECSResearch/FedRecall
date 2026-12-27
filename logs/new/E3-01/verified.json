@@ -1,0 +1,69 @@
+{
+  "metrics": {
+    "Train": {
+      "ACC": 89.17486170866626,
+      "BSR": 91.52958813975764
+    },
+    "Retrain": {
+      "ACC": 88.68315918869084,
+      "BSR": 1.357597967767459
+    },
+    "FedEraser": {
+      "ACC": 80.27043638598647,
+      "BSR": 2.677716237038271
+    },
+    "FedRecover": {
+      "ACC": 87.92639827904118,
+      "BSR": 6.388206388206388
+    },
+    "KD": {
+      "ACC": 83.64320835894284,
+      "BSR": 0.753758380877025
+    },
+    "FedRecall": {
+      "ACC": 84.56515058389674,
+      "BSR": 0.9411568733602632
+    }
+  },
+  "rows": {
+    "Train": 10,
+    "Retrain": 10,
+    "FedEraser": 11,
+    "FedRecover": 10,
+    "KD": 20,
+    "HybridEraser": 2,
+    "Hybrid_Alpha": 10,
+    "Config": 66,
+    "FedRecover_Cost": 16
+  },
+  "models": {
+    "Train": "models/svhn_model.pth",
+    "Retrain": "retrained_model_clean_only.pth",
+    "FedEraser": "models/unlearned/federaser_svhn.pth",
+    "FedRecover": "models/unlearned/fedrecover_svhn.pth",
+    "KD": "models/unlearned/kd_svhn.pth",
+    "FedRecall": "models/unlearned/hybrideraser_svhn.pth"
+  },
+  "id": "E3-01",
+  "paper_ids": [
+    "E3-01"
+  ],
+  "verified_utc": "2026-12-18T12:26:44.173497+00:00",
+  "sha256": {
+    "requested.json": "ae969f3b145254f7a8487b2e019975c3b1321388ce479e3bb7c9c08e3ae22052",
+    "parameters.json": "f4cda504c60d141ed0c8ba350256d005d76fdd863ceb1001cbaff5bda54bcc4b",
+    "environment.json": "1ceb6202b0013ae6d48ea092e9926693a5101dd51e1c3437d6232337d335136b",
+    "partitions.npz": "257622cd0c14542356203d6152778dcbecc642e1668310a4f7772d088256175f",
+    "run.log": "5b4d168727abcab2c84d6f706ab4ee007f398eb7f3147d1de5e9459e6026f768",
+    "train_metrics.json": "cb13db84a8876e6ea4eb36204c8a72c4e52cb2d0590b38e9811dc40749e69fec",
+    "fedrecover.json": "66892ea3d30f16915c5629c704e1e442217b1dc617b024d93ba02615fc81ec04",
+    "runtime.json": "a6d43cc4a8fa1d1890caefe33e283429da5cd9c1f89198a043d0d7e4ae970e0b",
+    "results.xlsx": "a1a450f7d9134b658d9add29a0240e2adfa2786eba35d9ab9924463e3046a9a3",
+    "models/svhn_model.pth": "3e76405323656a081379d05b014282496ac57f044bcb79c09f09d105e9986f22",
+    "retrained_model_clean_only.pth": "81182d8588121d16ad91471245d046bc4528ae7611fdd76aaef9074508e8dea7",
+    "models/unlearned/federaser_svhn.pth": "11ab2c0e6d20c125aa5d2e713c5903f7ea52c86746efc34b054a504e6a9cc429",
+    "models/unlearned/fedrecover_svhn.pth": "051fd7ea8f6cd2b48b2cf8ac99909a5de41eeff593be243f3974251384a49750",
+    "models/unlearned/kd_svhn.pth": "7e2dfdb16b5430ef05be4ca1fc72e84794ddbf448ef6ac75b2feecb7b736aeb7",
+    "models/unlearned/hybrideraser_svhn.pth": "64ff23e3d782c6dc34e98be67fa3aa5ccbd8300e35a78a5d3ad5d2eb49efa5fd"
+  }
+}

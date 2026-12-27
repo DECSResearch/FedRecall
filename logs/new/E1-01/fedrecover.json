@@ -1,0 +1,267 @@
+{
+  "round": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "phase": [
+    "warmup",
+    "warmup",
+    "warmup",
+    "estimate",
+    "estimate",
+    "estimate",
+    "estimate",
+    "correction",
+    "estimate",
+    "final"
+  ],
+  "test_loss": [
+    1.140417851638794,
+    0.18791510972976685,
+    0.09672496339976788,
+    0.1394271758943796,
+    0.21880647996664046,
+    0.26702317214012145,
+    0.40504782028198244,
+    0.04219641538839787,
+    0.04861479998901486,
+    0.03378684092853218
+  ],
+  "test_accuracy": [
+    58.81,
+    94.73,
+    97.24,
+    95.91,
+    92.96,
+    91.57,
+    87.7,
+    98.66,
+    98.35,
+    98.86
+  ],
+  "backdoor_success_rate": [
+    7.7909050378956755,
+    1.0031208203299153,
+    0.57958091841284,
+    0.925100312082033,
+    1.8613464110566207,
+    3.8564422648238965,
+    6.185911725367811,
+    0.7356219349086045,
+    0.9362460989745877,
+    0.5907267053053945
+  ],
+  "exact_clients": [
+    [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    [
+      5
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      5
+    ],
+    [
+      5
+    ],
+    [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    [
+      5
+    ],
+    [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  ],
+  "abnormal_clients": [
+    [],
+    [],
+    [],
+    [
+      5
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      5
+    ],
+    [
+      5
+    ],
+    [],
+    [
+      5
+    ],
+    []
+  ],
+  "numerical_fallback_clients": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "threshold": 1.700748324394226,
+  "round_costs": [
+    {
+      "planned_client_epochs": 16,
+      "fallback_client_epochs": 0,
+      "planned_steps": 672,
+      "abnormal_steps": 0,
+      "numerical_steps": 0
+    },
+    {
+      "planned_client_epochs": 16,
+      "fallback_client_epochs": 0,
+      "planned_steps": 672,
+      "abnormal_steps": 0,
+      "numerical_steps": 0
+    },
+    {
+      "planned_client_epochs": 16,
+      "fallback_client_epochs": 0,
+      "planned_steps": 672,
+      "abnormal_steps": 0,
+      "numerical_steps": 0
+    },
+    {
+      "planned_client_epochs": 0,
+      "fallback_client_epochs": 2,
+      "planned_steps": 0,
+      "abnormal_steps": 54,
+      "numerical_steps": 0
+    },
+    {
+      "planned_client_epochs": 0,
+      "fallback_client_epochs": 4,
+      "planned_steps": 0,
+      "abnormal_steps": 204,
+      "numerical_steps": 0
+    },
+    {
+      "planned_client_epochs": 0,
+      "fallback_client_epochs": 2,
+      "planned_steps": 0,
+      "abnormal_steps": 54,
+      "numerical_steps": 0
+    },
+    {
+      "planned_client_epochs": 0,
+      "fallback_client_epochs": 2,
+      "planned_steps": 0,
+      "abnormal_steps": 54,
+      "numerical_steps": 0
+    },
+    {
+      "planned_client_epochs": 16,
+      "fallback_client_epochs": 0,
+      "planned_steps": 672,
+      "abnormal_steps": 0,
+      "numerical_steps": 0
+    },
+    {
+      "planned_client_epochs": 0,
+      "fallback_client_epochs": 2,
+      "planned_steps": 0,
+      "abnormal_steps": 54,
+      "numerical_steps": 0
+    },
+    {
+      "planned_client_epochs": 16,
+      "fallback_client_epochs": 0,
+      "planned_steps": 672,
+      "abnormal_steps": 0,
+      "numerical_steps": 0
+    }
+  ],
+  "exact_counts": {
+    "2": 5,
+    "3": 6,
+    "4": 5,
+    "5": 10,
+    "6": 5,
+    "7": 5,
+    "8": 5,
+    "9": 5
+  },
+  "budget": {
+    "planned_client_epochs": 80,
+    "fallback_client_epochs": 12,
+    "planned_steps": 3360,
+    "abnormal_steps": 420,
+    "numerical_steps": 0,
+    "fallback_steps": 420,
+    "total_steps": 3780,
+    "retrain_steps": 16800,
+    "planned_ratio": 0.2,
+    "abnormal_ratio": 0.025,
+    "numerical_ratio": 0.0,
+    "fallback_ratio": 0.025,
+    "total_ratio": 0.225,
+    "retrain_client_epochs": 400,
+    "planned_epochs_per_client": 10.0,
+    "fallback_epochs_per_client_mean": 1.5
+  },
+  "client_step_ratio": 0.225
+}

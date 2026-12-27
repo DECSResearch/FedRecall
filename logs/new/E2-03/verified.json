@@ -1,0 +1,69 @@
+{
+  "metrics": {
+    "Train": {
+      "ACC": 70.61,
+      "BSR": 36.6
+    },
+    "Retrain": {
+      "ACC": 64.32,
+      "BSR": 0.1888888888888889
+    },
+    "FedEraser": {
+      "ACC": 74.05,
+      "BSR": 0.05555555555555555
+    },
+    "FedRecover": {
+      "ACC": 62.88,
+      "BSR": 0.2333333333333333
+    },
+    "KD": {
+      "ACC": 64.78,
+      "BSR": 0
+    },
+    "FedRecall": {
+      "ACC": 71.14,
+      "BSR": 0
+    }
+  },
+  "rows": {
+    "Train": 10,
+    "Retrain": 10,
+    "FedEraser": 11,
+    "FedRecover": 10,
+    "KD": 20,
+    "HybridEraser": 2,
+    "Hybrid_Alpha": 10,
+    "Config": 66,
+    "FedRecover_Cost": 16
+  },
+  "models": {
+    "Train": "models/fashion_mnist_model.pth",
+    "Retrain": "retrained_model_clean_only.pth",
+    "FedEraser": "models/unlearned/federaser_fashion_mnist.pth",
+    "FedRecover": "models/unlearned/fedrecover_fashion_mnist.pth",
+    "KD": "models/unlearned/kd_fashion_mnist.pth",
+    "FedRecall": "models/unlearned/hybrideraser_fashion_mnist.pth"
+  },
+  "id": "E2-03",
+  "paper_ids": [
+    "E2-03"
+  ],
+  "verified_utc": "2026-12-18T08:49:00.718731+00:00",
+  "sha256": {
+    "requested.json": "db6c4fcb51e59ee596fc43bb93fe038555db5c8f756699051fc9a9ee80eb4242",
+    "parameters.json": "2342ffcf161a928106dc21f4fca9a716150f9d1c5c4e789429b30da0ec50f87a",
+    "environment.json": "505a54a6103801fd20c204be0b30196a4912d5bd2b52eecfe65d93b0f7ab68ca",
+    "partitions.npz": "03103deb18121c3e91a34ecf9686d1f4fd1c5439295457fd6d5b994f347fa8db",
+    "run.log": "e36f77490c063957d38d4c60a3fb3873c3dc2ca3a1b683805ccaf6b852345e3b",
+    "train_metrics.json": "f3ee8341a52002b019f8021c9bfd285842a3477b0fc78e28332bb57b71d2a055",
+    "fedrecover.json": "ab0d0abfb3d318a8556cb7af9359c58de5262a8c36cba1fae3b3145b2ce93538",
+    "runtime.json": "06d4c43d2a0d1cd60244375790d5c64cd8b72363dce7d99cf4d03340867a9690",
+    "results.xlsx": "12650a8bd2320aed2c37e99fc61bd78c59d38a2b7314a3c2d5f3f51f2055af1f",
+    "models/fashion_mnist_model.pth": "84557180c2ac6d1eb249e24a8754d914ea0a977f09671a245bb4e5e88f9138e7",
+    "retrained_model_clean_only.pth": "2e7a6b6fd5845ed0e943dea6d3c24b576c2af7268d50aed7c1ae5a310ceb4904",
+    "models/unlearned/federaser_fashion_mnist.pth": "6e56d8e3add2bcffa13b86f0ffb7c80cc280e3b339eeaefa9b15ef15193d6213",
+    "models/unlearned/fedrecover_fashion_mnist.pth": "9badfd63876805adb465adf830e507c1b7335f463e3e01d114888943ba3f505d",
+    "models/unlearned/kd_fashion_mnist.pth": "0355848571928a8a3db91c18cf83e2c8300855d3f2bc789b4b9a88cccb31ca87",
+    "models/unlearned/hybrideraser_fashion_mnist.pth": "dcb56dd8bbfe4b7cca0734b351cef162364f01c036b0daa8b947c25862234659"
+  }
+}

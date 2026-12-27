@@ -1,0 +1,63 @@
+{
+  "first_editor_save_utc": "2025-11-20T21:09:00+00:00",
+  "last_editor_save_utc": "2025-11-20T21:22:20+00:00",
+  "snapshots_with_same_stream_text": 3,
+  "notebook_sha256": "c047ba336bf1046add63766c5ce88977d242448acf3a7e8537cacb4f685d3309",
+  "saved_config": {
+    "dataset": "svhn",
+    "model_name": "resnet18",
+    "num_clients": 10,
+    "batch_size": 32,
+    "partition_type": "non-iid",
+    "epochs": 2,
+    "rounds": 2,
+    "lr": 0.01,
+    "momentum": 0.9,
+    "save_dir": "./models",
+    "history_dir": "./fl_history",
+    "backdoor_client": 0,
+    "backdoor_target": 7,
+    "backdoor_ratio": 0.3,
+    "backdoor_pattern": "square",
+    "backdoor_size": 3,
+    "backdoor_config": {
+      "0": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 3
+      }
+    },
+    "unlearn_method": "fedrecover",
+    "unlearn_clients": [
+      0
+    ],
+    "federaser_epochs": 2,
+    "federaser_max_rounds": 40,
+    "fedrecover_epochs": 2,
+    "fedrecover_max_rounds": 40,
+    "fedrecover_warmup_rounds": 1,
+    "fedrecover_correction_period": 5,
+    "fedrecover_final_tuning_rounds": 1,
+    "fedrecover_buffer_size": 5,
+    "fedrecover_abnorm_threshold": 40.0,
+    "kd_epochs": 2,
+    "kd_temperature": 0.5,
+    "kd_lr": 0.01,
+    "kd_alpha": 1.0,
+    "hybrid_branch": "fedrecover+kd",
+    "hybrid_kd_epochs_per_round": 1,
+    "hybrid_aggregation_interval": 2,
+    "aggregation_alpha": 0.5,
+    "use_dynamic_alpha": true,
+    "retrain_rounds": 2,
+    "perform_retrain": true,
+    "skip_training": false,
+    "model_path": "./models/mnist_model.pth",
+    "history_path": "./fl_history/complete_history_r0-r9.pkl",
+    "cut_ratio": 0.1,
+    "dirichlet_alpha": 0.5,
+    "val_split_ratio": 0.05,
+    "kd_split_ratio": 0.1
+  }
+}

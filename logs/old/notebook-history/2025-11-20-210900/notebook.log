@@ -1,0 +1,178 @@
+--- Cell 1 (stdout) ---
+Python exe: <python>
+PyTorch: 2.6.0+cu124
+torch.version.cuda: 12.4
+CUDA available: True
+CUDA_VISIBLE_DEVICES: None
+GPU: NVIDIA GeForce RTX 4060 Laptop GPU
+
+--- Cell 2 (stdout) ---
+Deleted directory: fl_history
+Deleted directory: models
+Directory not found or already deleted: triggered
+
+--- Cell 7 (stderr) ---
+100.0%
+100.0%
+
+--- Cell 7 (stdout) ---
+Implementing backdoor attack on client 0
+Backdoor parameters for client 0: target_label=7, poison_ratio=0.3, trigger_pattern=square, trigger_size=3
+
+--- Cell 7 (error) ---
+ValueError: too many values to unpack (expected 2)
+
+--- Cell 8 (stdout) ---
+Created directory for FL history: ./fl_history
+
+--- Round 1 ---
+Backdoor Recall (non-7 samples): 0.03%
+Backdoor Precision (predicted 7): 16.67%
+Test Loss: 2.1001 | Test Accuracy: 15.39% | BDSR: 0.03%
+Saved complete history to ./fl_history\complete_history_r0-r0.pkl
+
+--- Round 2 ---
+Backdoor Recall (non-7 samples): 4.89%
+Backdoor Precision (predicted 7): 31.69%
+Test Loss: 0.7107 | Test Accuracy: 78.43% | BDSR: 4.89%
+Saved complete history to ./fl_history\complete_history_r0-r1.pkl
+train time: 35.2491 s
+
+--- Cell 9 (display_data) ---
+<Figure size 640x480 with 1 Axes>
+
+--- Cell 10 (stdout) ---
+
+=== Starting Unlearning Phase ===
+Model loading time: 0.37 seconds
+History loading time: 0.45 seconds
+Loaded federated learning history, total rounds: 2, number of clients: 10
+FedEraser initialization time: 0.82 seconds
+Starting FedEraser, removing client IDs: [0]
+Model evaluation time: 4.30 seconds
+Backdoor Recall (non-7 samples): 0.03%
+Backdoor Precision (predicted 7): 16.67%
+Round -1 (baseline): Test Loss = 2.1001, Accuracy = 15.39%, Backdoor SR = 0.03%
+--- FedEraser processing round 0 (serial) ---
+Client 0 total training time: 1.09 seconds
+Client 1 total training time: 0.50 seconds
+Client 2 total training time: 0.90 seconds
+Client 3 total training time: 1.76 seconds
+Client 4 total training time: 1.06 seconds
+Client 5 total training time: 1.89 seconds
+Client 6 total training time: 0.84 seconds
+Client 7 total training time: 1.10 seconds
+Client 8 total training time: 0.85 seconds
+Client training time statistics - Min: 0.50s, Max: 1.89s, Average: 1.11s
+Total training time for all clients: 9.99 seconds
+FedEraser calibration time: 0.19 seconds
+Model evaluation time: 3.96 seconds
+Backdoor Recall (non-7 samples): 27.27%
+Backdoor Precision (predicted 7): 71.05%
+Round 0: Test Loss = 1.5650, Accuracy = 48.96%, Backdoor SR = 27.27%
+--- FedEraser processing round 1 (serial) ---
+Client 0 total training time: 1.31 seconds
+Client 1 total training time: 0.82 seconds
+Client 2 total training time: 1.63 seconds
+Client 3 total training time: 3.75 seconds
+Client 4 total training time: 2.56 seconds
+Client 5 total training time: 3.23 seconds
+Client 6 total training time: 2.46 seconds
+Client 7 total training time: 2.58 seconds
+Client 8 total training time: 1.80 seconds
+Client training time statistics - Min: 0.82s, Max: 3.75s, Average: 2.24s
+Total training time for all clients: 20.15 seconds
+FedEraser calibration time: 0.24 seconds
+Model evaluation time: 6.61 seconds
+Backdoor Recall (non-7 samples): 13.64%
+Backdoor Precision (predicted 7): 55.26%
+Round 1: Test Loss = 1.2522, Accuracy = 61.44%, Backdoor SR = 13.64%
+Model evaluation time: 4.72 seconds
+[FedEraser] Time: 77.50s
+[KD] Using 1001 samples from test set (10%) for knowledge distillation
+Starting knowledge distillation training, total 2 epochs...
+Model evaluation time: 8.02 seconds
+Backdoor Recall (non-7 samples): 6.41%
+Backdoor Precision (predicted 7): 38.38%
+Epoch 1/2 - Train Loss: 0.3817, Test Loss: 1.5128, Test Accuracy: 51.15%
+Model evaluation time: 2.48 seconds
+Backdoor Recall (non-7 samples): 4.73%
+Backdoor Precision (predicted 7): 30.57%
+Epoch 2/2 - Train Loss: 0.1223, Test Loss: 1.1241, Test Accuracy: 66.97%
+Total knowledge distillation time: 25.76 seconds
+[KD] Time: 25.89s
+[Data Split] Using pre-split data: test=8499 (85%), kd=1001 (10%), val=500 (5%)
+[FedRecover] Loaded history: rounds=2, clients=10 in 0.99s
+
+--- Hybrid Round 0 [fedrecover+kd] ---
+[Client-Branch Evaluation before aggregation]
+Backdoor Recall (non-7 samples): 0.16%
+Backdoor Precision (predicted 7): 1.89%
+ClientBranch -> Test Loss: 0.8028, Accuracy: 85.14%, Backdoor Recall: 0.16%
+[KD] Using 1001 samples from test set (10%) for knowledge distillation
+[KD Evaluation before aggregation]
+Backdoor Recall (non-7 samples): 0.03%
+Backdoor Precision (predicted 7): 1.19%
+KD -> Test Loss: 1.7569, Accuracy: 42.65%, Backdoor Recall: 0.03%
+
+--- Hybrid Round 1 [fedrecover+kd] ---
+[Client-Branch Evaluation before aggregation]
+Backdoor Recall (non-7 samples): 0.68%
+Backdoor Precision (predicted 7): 6.07%
+ClientBranch -> Test Loss: 0.2997, Accuracy: 93.43%, Backdoor Recall: 0.68%
+[KD] Using 1001 samples from test set (10%) for knowledge distillation
+[KD Evaluation before aggregation]
+Backdoor Recall (non-7 samples): 3.33%
+Backdoor Precision (predicted 7): 25.22%
+KD -> Test Loss: 1.1735, Accuracy: 66.50%, Backdoor Recall: 3.33%
+[Dynamic Alpha] Calculating optimal alpha using 5% validation set...
+Backdoor Recall (non-7 samples): 0.67%
+Backdoor Precision (predicted 7): 6.12%
+Backdoor Recall (non-7 samples): 2.45%
+Backdoor Precision (predicted 7): 20.00%
+[Dynamic Alpha] Client-Branch Val Loss: 0.2839, KD Val Loss: 1.1785 -> Optimal Alpha: 0.8059
+[Aggregation] Combined Client-Branch and KD models at round 1 with alpha=0.81
+Backdoor Recall (non-7 samples): 0.00%
+Backdoor Precision (predicted 7): 0.00%
+[Aggregation Evaluation] Round 1: Test Loss = 5.0551, Test Accuracy = 11.34%, Backdoor Recall = 0.00%
+[HybridEraser] Time: 57.78s
+
+--- Running FedRecover ---
+[FedRecover] Loaded history: rounds=2, clients=10 in 0.96s
+Backdoor Recall (non-7 samples): 0.03%
+Backdoor Precision (predicted 7): 16.67%
+[FedRecover] Baseline -> loss=2.1001, acc=15.39%, BDSR=0.03%
+
+[FedRecover] Performing 1 warmup rounds...
+[FedRecover] Warmup round 1
+
+[FedRecover] Performing 1 final tuning rounds...
+[FedRecover] Final tuning round 1
+[FedRecover] Total time: 20.38s
+[FedRecover] Completed in 21.34s
+
+Unlearning phase completed!
+Unlearning finished.
+
+--- Cell 11 (stdout) ---
+Starting Retrain (without backdoor client)...
+Implementing backdoor attack on client 0
+Backdoor parameters for client 0: target_label=7, poison_ratio=0.3, trigger_pattern=square, trigger_size=3
+
+--- Retrain Round 1/2 ---
+Backdoor Recall (non-7 samples): 0.00%
+Backdoor Precision (predicted 7): 0.00%
+Retrain Test Accuracy: 13.45% | Loss: 3.8303 | Backdoor SR: 0.00%
+
+--- Retrain Round 2/2 ---
+Backdoor Recall (non-7 samples): 1.00%
+Backdoor Precision (predicted 7): 8.23%
+Retrain Test Accuracy: 94.91% | Loss: 0.1659 | Backdoor SR: 1.00%
+Retrain finished and saved.
+retrain time: 145.6835s
+
+--- Cell 12 (display_data) ---
+<Figure size 640x480 with 1 Axes>
+
+--- Cell 13 (stdout) ---
+Results have been saved to ./results.xlsx

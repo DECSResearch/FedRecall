@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "modified_utc": "2025-12-07T12:16:28.000Z",
+  "bytes": 189182,
+  "sha256": "390d1dbaa14b2e4d9c99fc1b9aa4ef9d0df27ef3c3bc66526b35a736684240cd",
+  "saved_config": {
+    "dataset": "svhn",
+    "model_name": "resnet18",
+    "num_clients": 25,
+    "batch_size": 128,
+    "partition_type": "non-iid",
+    "epochs": 10,
+    "rounds": 10,
+    "lr": 0.01,
+    "momentum": 0.9,
+    "save_dir": "./models",
+    "history_dir": "./fl_history",
+    "backdoor_client": 0,
+    "backdoor_target": 7,
+    "backdoor_ratio": 0.3,
+    "backdoor_pattern": "square",
+    "backdoor_size": 5,
+    "backdoor_config": {
+      "0": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      },
+      "1": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      },
+      "2": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      },
+      "3": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      },
+      "4": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      }
+    },
+    "unlearn_method": "all",
+    "unlearn_clients": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "federaser_epochs": 2,
+    "federaser_max_rounds": 40,
+    "fedrecover_warmup_rounds": 1,
+    "fedrecover_correction_period": 5,
+    "fedrecover_final_tuning_rounds": 1,
+    "fedrecover_buffer_size": 5,
+    "fedrecover_abnorm_threshold": 40,
+    "fedrecover_specific_rounds": null,
+    "fedrecover_epochs": 5,
+    "kd_epochs": 20,
+    "kd_temperature": 0.5,
+    "kd_lr": 0.01,
+    "kd_alpha": 1,
+    "kd_clean_clients": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "hybrid_branch": "federaser+kd",
+    "hybrid_kd_epochs_per_round": 2,
+    "hybrid_aggregation_interval": 1,
+    "retrain_rounds": 10,
+    "perform_retrain": true,
+    "skip_training": false,
+    "model_path": "./models/mnist_model.pth",
+    "history_path": "./fl_history/complete_history_r0-r9.pkl",
+    "cut_ratio": 1,
+    "dirichlet_alpha": 0.5,
+    "val_split_ratio": 0.05,
+    "kd_split_ratio": 0.05,
+    "debug_baseline_only": true
+  },
+  "observed_log": {
+    "output_dataset": "svhn",
+    "cells": [
+      9,
+      10,
+      12,
+      13,
+      15
+    ],
+    "poisoned_ids": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger_pattern": "square",
+    "trigger_size": 5,
+    "target_label": 7,
+    "poison_ratio": 0.3,
+    "kd_client_ids": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "test_samples": 26032,
+    "kd_samples": 15479,
+    "val_samples": 3663,
+    "completed_train_rounds": 10,
+    "kd_epochs": 20,
+    "aggregation_count": 10,
+    "final_acc_bsr": {
+      "Train": [
+        89.53,
+        96.78
+      ],
+      "FedEraser": [
+        58.84,
+        4.31
+      ],
+      "KD": [
+        83.96,
+        0.8
+      ],
+      "FedRecall": [
+        85.09,
+        1.27
+      ],
+      "Retrain": [
+        89.52,
+        0.8
+      ]
+    }
+  }
+}

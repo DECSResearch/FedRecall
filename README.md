@@ -12,13 +12,23 @@
 <p align="center">
   <a href="https://doi.org/10.1109/SMC63593.2026.11789184">Paper</a> &nbsp;·&nbsp;
   <a href="main.ipynb">Notebook</a> &nbsp;·&nbsp;
-  <a href="experiments/paper_matrix.md">Results</a> &nbsp;·&nbsp;
+  <a href="experiments/paper_matrix.md">Published results</a> &nbsp;·&nbsp;
+  <a href="logs/">Experiment logs</a> &nbsp;·&nbsp;
   <a href="#citation">BibTeX</a>
 </p>
 
-Official PyTorch implementation of **FedRecall** for client-level federated unlearning with non-IID data.
+This repository provides a revised official implementation of FedRecall. It includes post-publication bug fixes and improvements to experimental reproducibility. Consequently, numerical results may differ from those reported in the original paper.
 
-One branch [replays updates](federaser.py#L329) from retained clients. A second branch distills the original global model into a student using clean data from a subset of those clients. [FedRecall](hybrideraser.py) adjusts the mixing weight at each step based on both branches’ validation accuracy and recent trends. The reference runs fuse the branches at steps 5 and 10.
+[Old experiment logs](logs/old/) · [New experiment logs](logs/new/) · [Comparison with the paper](logs/new/comparison.csv)
+
+FedRecall performs client-level federated unlearning on non-IID data. One branch [replays updates](federaser.py#L329) from retained clients. A second branch distills the original global model into a student using clean data from a subset of those clients. [FedRecall](hybrideraser.py) adjusts the mixing weight at each step based on both branches’ validation accuracy and recent trends.
+
+## What changed
+
+- **Replay calibration.** FedEraser and the replay branch of FedRecall now compute the update direction from the model at the start of the step to the new client average. The previous calculation subtracted the new average from itself, canceling the direction.
+- **Retraining.** Retrain now reuses the retained clients’ original data partitions and starts from the same initial weights as the original training run.
+- **Randomness.** Each method resets its random state and uses separate data loader generators so that earlier methods do not advance its random sequence.
+- **Fusion schedule.** The revised runs update the mixing weight every round and fuse every five rounds, including the final round. Some [historical runs](logs/old/) fused every round.
 
 ## Quick start
 
@@ -50,7 +60,7 @@ The [14 presets](experiments/run_matrix_seed42.json) use ResNet-18, 10 federated
 
 Each run reports **clean test accuracy** and **backdoor success rate** for the original model, FedEraser, KD, FedRecall, FedRecover and retraining from scratch.
 
-[Tables I–III](experiments/paper_matrix.md) contain the published results. Fresh runs may differ. The [implementation notes](experiments/server_run_seed42.md#reference-configuration) describe the replay calibration, client partitions and BatchNorm handling in this release.
+[Tables I–III](experiments/paper_matrix.md) preserve the published results. The [new results table](logs/new/) covers all 14 seed-42 runs. The [archive index](logs/) explains the file formats and [gaps in the historical records](logs/old/).
 
 <details>
 <summary><strong>Run all 14 experiments</strong></summary>

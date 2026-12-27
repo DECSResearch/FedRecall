@@ -1,0 +1,95 @@
+{
+  "id": "E3-01",
+  "paper_ids": [
+    "E3-01"
+  ],
+  "config": {
+    "seed": 42,
+    "dataset": "svhn",
+    "model_name": "resnet18",
+    "num_clients": 25,
+    "partition_type": "non-iid",
+    "dirichlet_alpha": 0.5,
+    "val_split_ratio": 0.05,
+    "batch_size": 128,
+    "rounds": 10,
+    "epochs": 10,
+    "lr": 0.01,
+    "momentum": 0.9,
+    "backdoor_client": 0,
+    "backdoor_target": 7,
+    "backdoor_ratio": 0.3,
+    "backdoor_pattern": "square",
+    "backdoor_size": 5,
+    "backdoor_config": {
+      "0": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      },
+      "1": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      },
+      "2": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      },
+      "3": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      },
+      "4": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      }
+    },
+    "unlearn_method": "all",
+    "unlearn_clients": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "federaser_epochs": 2,
+    "federaser_max_rounds": 40,
+    "unlearn_interval": 1,
+    "bn_policy": "client_average",
+    "fedrecover_epochs": 4,
+    "fedrecover_warmup_rounds": 3,
+    "fedrecover_correction_period": 5,
+    "fedrecover_final_tuning_rounds": 1,
+    "fedrecover_buffer_size": 2,
+    "fedrecover_tolerance": 1e-06,
+    "fedrecover_abnorm_threshold": null,
+    "fedrecover_specific_rounds": null,
+    "fedrecover_max_rounds": null,
+    "kd_epochs": 20,
+    "kd_temperature": 0.5,
+    "kd_lr": 0.01,
+    "kd_alpha": 1.0,
+    "kd_clean_clients": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "hybrid_branch": "federaser+kd",
+    "hybrid_kd_epochs_per_round": 2,
+    "hybrid_aggregation_interval": 5,
+    "retrain_rounds": 10,
+    "perform_retrain": true,
+    "skip_training": false
+  }
+}

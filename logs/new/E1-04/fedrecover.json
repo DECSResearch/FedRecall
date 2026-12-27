@@ -1,0 +1,335 @@
+{
+  "round": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "phase": [
+    "warmup",
+    "warmup",
+    "warmup",
+    "estimate",
+    "estimate",
+    "estimate",
+    "estimate",
+    "correction",
+    "estimate",
+    "final"
+  ],
+  "test_loss": [
+    0.7279874703407287,
+    0.43831951472759245,
+    0.40933474743366244,
+    0.3748651913881302,
+    0.37112819850444795,
+    0.3653186197042465,
+    0.3603959181547165,
+    0.36491263365745547,
+    0.36692852573394774,
+    0.37335661668777465
+  ],
+  "test_accuracy": [
+    74.22,
+    84.67,
+    86.56,
+    88.24,
+    88.86,
+    89.15,
+    89.59,
+    89.84,
+    89.92,
+    89.86
+  ],
+  "backdoor_success_rate": [
+    1.8111111111111111,
+    0.6444444444444445,
+    0.6,
+    0.5111111111111111,
+    0.4444444444444444,
+    0.4,
+    0.36666666666666664,
+    0.2777777777777778,
+    0.28888888888888886,
+    0.26666666666666666
+  ],
+  "exact_clients": [
+    [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  ],
+  "abnormal_clients": [
+    [],
+    [],
+    [],
+    [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    [],
+    [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    []
+  ],
+  "numerical_fallback_clients": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "threshold": 1.0340608358383179,
+  "round_costs": [
+    {
+      "planned_client_epochs": 32,
+      "fallback_client_epochs": 0,
+      "planned_steps": 1432,
+      "abnormal_steps": 0,
+      "numerical_steps": 0
+    },
+    {
+      "planned_client_epochs": 32,
+      "fallback_client_epochs": 0,
+      "planned_steps": 1432,
+      "abnormal_steps": 0,
+      "numerical_steps": 0
+    },
+    {
+      "planned_client_epochs": 32,
+      "fallback_client_epochs": 0,
+      "planned_steps": 1432,
+      "abnormal_steps": 0,
+      "numerical_steps": 0
+    },
+    {
+      "planned_client_epochs": 0,
+      "fallback_client_epochs": 32,
+      "planned_steps": 0,
+      "abnormal_steps": 1432,
+      "numerical_steps": 0
+    },
+    {
+      "planned_client_epochs": 0,
+      "fallback_client_epochs": 32,
+      "planned_steps": 0,
+      "abnormal_steps": 1432,
+      "numerical_steps": 0
+    },
+    {
+      "planned_client_epochs": 0,
+      "fallback_client_epochs": 32,
+      "planned_steps": 0,
+      "abnormal_steps": 1432,
+      "numerical_steps": 0
+    },
+    {
+      "planned_client_epochs": 0,
+      "fallback_client_epochs": 32,
+      "planned_steps": 0,
+      "abnormal_steps": 1432,
+      "numerical_steps": 0
+    },
+    {
+      "planned_client_epochs": 32,
+      "fallback_client_epochs": 0,
+      "planned_steps": 1432,
+      "abnormal_steps": 0,
+      "numerical_steps": 0
+    },
+    {
+      "planned_client_epochs": 0,
+      "fallback_client_epochs": 32,
+      "planned_steps": 0,
+      "abnormal_steps": 1432,
+      "numerical_steps": 0
+    },
+    {
+      "planned_client_epochs": 32,
+      "fallback_client_epochs": 0,
+      "planned_steps": 1432,
+      "abnormal_steps": 0,
+      "numerical_steps": 0
+    }
+  ],
+  "exact_counts": {
+    "2": 10,
+    "3": 10,
+    "4": 10,
+    "5": 10,
+    "6": 10,
+    "7": 10,
+    "8": 10,
+    "9": 10
+  },
+  "budget": {
+    "planned_client_epochs": 160,
+    "fallback_client_epochs": 160,
+    "planned_steps": 7160,
+    "abnormal_steps": 7160,
+    "numerical_steps": 0,
+    "fallback_steps": 7160,
+    "total_steps": 14320,
+    "retrain_steps": 35800,
+    "planned_ratio": 0.2,
+    "abnormal_ratio": 0.2,
+    "numerical_ratio": 0.0,
+    "fallback_ratio": 0.2,
+    "total_ratio": 0.4,
+    "retrain_client_epochs": 800,
+    "planned_epochs_per_client": 20.0,
+    "fallback_epochs_per_client_mean": 20.0
+  },
+  "client_step_ratio": 0.4
+}

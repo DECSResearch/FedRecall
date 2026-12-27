@@ -1,0 +1,121 @@
+--- Cell 0 (stdout) ---
+Mounted at <storage>
+Current working directory: <workspace>
+Python exe: <python>
+PyTorch: 2.9.0+cu126
+torch.version.cuda: 12.6
+CUDA available: True
+CUDA_VISIBLE_DEVICES: None
+GPU: NVIDIA A100-SXM4-40GB
+
+--- Cell 1 (stdout) ---
+Python exe: <python>
+PyTorch: 2.9.0+cu126
+torch.version.cuda: 12.6
+CUDA available: True
+CUDA_VISIBLE_DEVICES: None
+GPU: NVIDIA A100-SXM4-40GB
+
+--- Cell 2 (stdout) ---
+Deleted directory: fl_history
+Deleted directory: models
+Directory not found or already deleted: triggered
+
+--- Cell 7 (stdout) ---
+Implementing backdoor attack on client 0
+Backdoor parameters for client 0: target_label=7, poison_ratio=0.3, trigger_pattern=square, trigger_size=5
+Creating test/val/kd split with IID distribution (stratified sampling)
+
+验证IID分布:
+测试集 (8499样本) 类别分布: {0: 850, 1: 850, 2: 850, 3: 850, 4: 850, 5: 850, 6: 849, 7: 850, 8: 850, 9: 850}
+测试集 类别比例: {0: '10.0%', 1: '10.0%', 2: '10.0%', 3: '10.0%', 4: '10.0%', 5: '10.0%', 6: '10.0%', 7: '10.0%', 8: '10.0%', 9: '10.0%'}
+KD集 (1001样本) 类别分布: {0: 100, 1: 100, 2: 100, 3: 100, 4: 100, 5: 100, 6: 101, 7: 100, 8: 100, 9: 100}
+KD集 类别比例: {0: '10.0%', 1: '10.0%', 2: '10.0%', 3: '10.0%', 4: '10.0%', 5: '10.0%', 6: '10.1%', 7: '10.0%', 8: '10.0%', 9: '10.0%'}
+验证集 (500样本) 类别分布: {0: 50, 1: 50, 2: 50, 3: 50, 4: 50, 5: 50, 6: 50, 7: 50, 8: 50, 9: 50}
+验证集 类别比例: {0: '10.0%', 1: '10.0%', 2: '10.0%', 3: '10.0%', 4: '10.0%', 5: '10.0%', 6: '10.0%', 7: '10.0%', 8: '10.0%', 9: '10.0%'}
+test=8499 (85%), kd=1001 (10%), val=500 (5%).
+
+--- Cell 8 (stdout) ---
+
+--- Round 1 ---
+Backdoor Recall (non-7 samples): 0.00%
+Backdoor Precision (predicted 7): 0.00%
+Test Loss: 3.3220 | Test Accuracy: 19.58% | BDSR: 0.00%
+Saved complete history to <storage>/fl_history/complete_history_r0-r0.pkl
+
+--- Round 2 ---
+Backdoor Recall (non-7 samples): 7.79%
+Backdoor Precision (predicted 7): 43.06%
+Test Loss: 1.1388 | Test Accuracy: 64.43% | BDSR: 7.79%
+Saved complete history to <storage>/fl_history/complete_history_r0-r1.pkl
+
+--- Round 3 ---
+Backdoor Recall (non-7 samples): 15.11%
+Backdoor Precision (predicted 7): 57.92%
+Test Loss: 0.7642 | Test Accuracy: 77.87% | BDSR: 15.11%
+Saved complete history to <storage>/fl_history/complete_history_r0-r2.pkl
+
+--- Round 4 ---
+Backdoor Recall (non-7 samples): 18.17%
+Backdoor Precision (predicted 7): 62.14%
+Test Loss: 0.6054 | Test Accuracy: 83.57% | BDSR: 18.17%
+Saved complete history to <storage>/fl_history/complete_history_r0-r3.pkl
+
+--- Round 5 ---
+Backdoor Recall (non-7 samples): 39.34%
+Backdoor Precision (predicted 7): 77.99%
+Test Loss: 0.5746 | Test Accuracy: 84.96% | BDSR: 39.34%
+Saved complete history to <storage>/fl_history/complete_history_r0-r4.pkl
+
+--- Round 6 ---
+Backdoor Recall (non-7 samples): 50.37%
+Backdoor Precision (predicted 7): 81.93%
+Test Loss: 0.5477 | Test Accuracy: 86.03% | BDSR: 50.37%
+Saved complete history to <storage>/fl_history/complete_history_r0-r5.pkl
+
+--- Round 7 ---
+Backdoor Recall (non-7 samples): 60.03%
+Backdoor Precision (predicted 7): 84.38%
+Test Loss: 0.5334 | Test Accuracy: 87.01% | BDSR: 60.03%
+Saved complete history to <storage>/fl_history/complete_history_r0-r6.pkl
+
+--- Round 8 ---
+Backdoor Recall (non-7 samples): 75.72%
+Backdoor Precision (predicted 7): 87.20%
+Test Loss: 0.5129 | Test Accuracy: 87.68% | BDSR: 75.72%
+Saved complete history to <storage>/fl_history/complete_history_r0-r7.pkl
+
+--- Round 9 ---
+Backdoor Recall (non-7 samples): 84.89%
+Backdoor Precision (predicted 7): 88.42%
+Test Loss: 0.4966 | Test Accuracy: 87.99% | BDSR: 84.89%
+Saved complete history to <storage>/fl_history/complete_history_r0-r8.pkl
+
+--- Round 10 ---
+Backdoor Recall (non-7 samples): 88.98%
+Backdoor Precision (predicted 7): 88.90%
+Test Loss: 0.4974 | Test Accuracy: 88.29% | BDSR: 88.98%
+Saved complete history to <storage>/fl_history/complete_history_r0-r9.pkl
+
+--- Round 11 ---
+Backdoor Recall (non-7 samples): 91.42%
+Backdoor Precision (predicted 7): 89.16%
+Test Loss: 0.4924 | Test Accuracy: 88.61% | BDSR: 91.42%
+Saved complete history to <storage>/fl_history/complete_history_r0-r10.pkl
+
+--- Round 12 ---
+Backdoor Recall (non-7 samples): 97.20%
+Backdoor Precision (predicted 7): 89.74%
+Test Loss: 0.5087 | Test Accuracy: 88.40% | BDSR: 97.20%
+Saved complete history to <storage>/fl_history/complete_history_r0-r11.pkl
+
+--- Round 13 ---
+Backdoor Recall (non-7 samples): 97.58%
+Backdoor Precision (predicted 7): 89.78%
+Test Loss: 0.4936 | Test Accuracy: 88.58% | BDSR: 97.58%
+Saved complete history to <storage>/fl_history/complete_history_r0-r12.pkl
+
+--- Round 14 ---
+Backdoor Recall (non-7 samples): 99.22%
+Backdoor Precision (predicted 7): 89.93%
+Test Loss: 0.4657 | Test Accuracy: 89.50% | BDSR: 99.22%

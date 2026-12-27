@@ -1,0 +1,856 @@
+Python exe: <python>
+PyTorch: 2.12.1+cu130
+torch.version.cuda: 13.0
+CUDA available: True
+CUDA_VISIBLE_DEVICES: None
+GPU: NVIDIA RTX PRO 6000 Blackwell Server Edition
+PARAMETERS {"seed": 42, "dataset": "mnist", "model_name": "resnet18", "num_clients": 25, "batch_size": 128, "partition_type": "non-iid", "epochs": 5, "rounds": 10, "lr": 0.01, "momentum": 0.9, "save_dir": "./models", "history_dir": "./fl_history", "backdoor_client": 0, "backdoor_target": 7, "backdoor_ratio": 0.3, "backdoor_pattern": "square", "backdoor_size": 5, "backdoor_config": {"0": {"target_label": 7, "poison_ratio": 0.3, "trigger_pattern": "square", "trigger_size": 5}, "1": {"target_label": 7, "poison_ratio": 0.3, "trigger_pattern": "square", "trigger_size": 5}, "2": {"target_label": 7, "poison_ratio": 0.3, "trigger_pattern": "square", "trigger_size": 5}, "3": {"target_label": 7, "poison_ratio": 0.3, "trigger_pattern": "square", "trigger_size": 5}, "4": {"target_label": 7, "poison_ratio": 0.3, "trigger_pattern": "square", "trigger_size": 5}}, "unlearn_method": "all", "unlearn_clients": [0, 1, 2, 3, 4], "federaser_epochs": 1, "federaser_max_rounds": 40, "unlearn_interval": 1, "bn_policy": "client_average", "fedrecover_epochs": 2, "fedrecover_warmup_rounds": 3, "fedrecover_correction_period": 5, "fedrecover_final_tuning_rounds": 1, "fedrecover_buffer_size": 2, "fedrecover_tolerance": 1e-06, "fedrecover_abnorm_threshold": null, "fedrecover_specific_rounds": null, "fedrecover_max_rounds": null, "kd_epochs": 10, "kd_temperature": 0.5, "kd_lr": 0.01, "kd_alpha": 1.0, "kd_clean_clients": [0, 1, 2, 3, 4], "hybrid_branch": "federaser+kd", "hybrid_kd_epochs_per_round": 2, "hybrid_aggregation_interval": 5, "retrain_rounds": 10, "perform_retrain": true, "skip_training": false, "model_path": null, "history_path": null, "dirichlet_alpha": 0.5, "val_split_ratio": 0.05, "debug_baseline_only": true, "num_workers": 8, "data_dir": "<workspace>/mnist-cache", "aggregation_interval": 5, "use_dynamic_alpha": true, "aggregation_alpha": 0.5, "dynamic_alpha_beta": 0.7, "dynamic_alpha_window": 5, "dynamic_alpha_tau": 8, "dynamic_alpha_base_sensitivity": 0.6, "dynamic_alpha_trend_weight": 0.25, "dynamic_alpha_trend_scale": 4.0, "dynamic_alpha_smooth": 0.8, "dynamic_alpha_min": 0.05, "dynamic_alpha_max": 0.95, "dynamic_alpha_max_step": 0.2, "dynamic_alpha_gain": 1.5, "dynamic_alpha_bias": 0.0}
+
+验证IID分布 (CLEAN TRAINSET):
+验证集 (3000样本) 类别分布: {0: 296, 1: 337, 2: 298, 3: 307, 4: 292, 5: 271, 6: 296, 7: 313, 8: 293, 9: 297}
+验证集 类别比例: {0: '9.9%', 1: '11.2%', 2: '9.9%', 3: '10.2%', 4: '9.7%', 5: '9.0%', 6: '9.9%', 7: '10.4%', 8: '9.8%', 9: '9.9%'}
+Implementing backdoor attack on client 0
+Backdoor parameters for client 0: target_label=7, poison_ratio=0.3, trigger_pattern=square, trigger_size=5
+Implementing backdoor attack on client 1
+Backdoor parameters for client 1: target_label=7, poison_ratio=0.3, trigger_pattern=square, trigger_size=5
+Implementing backdoor attack on client 2
+Backdoor parameters for client 2: target_label=7, poison_ratio=0.3, trigger_pattern=square, trigger_size=5
+Implementing backdoor attack on client 3
+Backdoor parameters for client 3: target_label=7, poison_ratio=0.3, trigger_pattern=square, trigger_size=5
+Implementing backdoor attack on client 4
+Backdoor parameters for client 4: target_label=7, poison_ratio=0.3, trigger_pattern=square, trigger_size=5
+[KD] Clean retained client IDs: [5, 6, 7, 8, 9]
+test=10000, kd=10734, val=3000
+STAGE Train started after 3.61s
+Created directory for FL history: ./fl_history
+
+--- Round 1 ---
+Backdoor Recall (non-7 samples): 27.96%
+Backdoor Precision (predicted 7): 73.73%
+Test Loss: 1.7751 | Test Accuracy: 33.69% | BDSR: 27.96%
+
+--- Round 2 ---
+Backdoor Recall (non-7 samples): 15.35%
+Backdoor Precision (predicted 7): 57.54%
+Test Loss: 0.4106 | Test Accuracy: 87.71% | BDSR: 15.35%
+
+--- Round 3 ---
+Backdoor Recall (non-7 samples): 24.62%
+Backdoor Precision (predicted 7): 68.24%
+Test Loss: 0.2147 | Test Accuracy: 93.75% | BDSR: 24.62%
+
+--- Round 4 ---
+Backdoor Recall (non-7 samples): 63.59%
+Backdoor Precision (predicted 7): 84.73%
+Test Loss: 0.2192 | Test Accuracy: 93.24% | BDSR: 63.59%
+
+--- Round 5 ---
+Backdoor Recall (non-7 samples): 93.87%
+Backdoor Precision (predicted 7): 89.12%
+Test Loss: 0.1159 | Test Accuracy: 96.34% | BDSR: 93.87%
+
+--- Round 6 ---
+Backdoor Recall (non-7 samples): 98.94%
+Backdoor Precision (predicted 7): 89.62%
+Test Loss: 0.0896 | Test Accuracy: 97.26% | BDSR: 98.94%
+
+--- Round 7 ---
+Backdoor Recall (non-7 samples): 99.82%
+Backdoor Precision (predicted 7): 89.70%
+Test Loss: 0.1409 | Test Accuracy: 95.47% | BDSR: 99.82%
+
+--- Round 8 ---
+Backdoor Recall (non-7 samples): 99.99%
+Backdoor Precision (predicted 7): 89.72%
+Test Loss: 0.0629 | Test Accuracy: 97.98% | BDSR: 99.99%
+
+--- Round 9 ---
+Backdoor Recall (non-7 samples): 99.99%
+Backdoor Precision (predicted 7): 89.72%
+Test Loss: 0.0728 | Test Accuracy: 97.66% | BDSR: 99.99%
+
+--- Round 10 ---
+Backdoor Recall (non-7 samples): 99.99%
+Backdoor Precision (predicted 7): 89.72%
+Test Loss: 0.1357 | Test Accuracy: 95.45% | BDSR: 99.99%
+Saved complete history to ./fl_history/complete_history_r0-r9.pkl
+Original training or restore time: 274.2580s
+STAGE Train finished after 278.00s
+STAGE Unlearning started after 278.00s
+Model loading time: 0.10 seconds
+History loading time: 3.10 seconds
+Loaded federated learning history, total rounds: 10, number of clients: 25
+FedEraser initialization time: 3.20 seconds
+Starting FedEraser, removing client IDs: [0, 1, 2, 3, 4]
+Model evaluation time: 0.25 seconds
+Backdoor Recall (non-7 samples): 0.00%
+Backdoor Precision (predicted 7): 0.00%
+Round -1 (baseline): Test Loss = 2.8399, Accuracy = 9.58%, Backdoor SR = 0.00%
+[Debug] Baseline printed (debug_baseline_only is ON), proceeding with training...
+[BN] Client average: 20 retained models, 60 buffers
+Model evaluation time: 0.25 seconds
+Backdoor Recall (non-7 samples): 14.13%
+Backdoor Precision (predicted 7): 58.27%
+Round 0: Test Loss = 1.2964, Accuracy = 52.78%, Backdoor SR = 14.13%
+Client 0 total training time: 0.31 seconds
+Client 1 total training time: 0.31 seconds
+Client 2 total training time: 0.33 seconds
+Client 3 total training time: 0.21 seconds
+Client 4 total training time: 0.30 seconds
+Client 5 total training time: 0.22 seconds
+Client 6 total training time: 0.39 seconds
+Client 7 total training time: 0.41 seconds
+Client 8 total training time: 0.38 seconds
+Client 9 total training time: 0.20 seconds
+Client 10 total training time: 0.34 seconds
+Client 11 total training time: 0.24 seconds
+Client 12 total training time: 0.37 seconds
+Client 13 total training time: 0.33 seconds
+Client 14 total training time: 0.39 seconds
+Client 15 total training time: 0.27 seconds
+Client 16 total training time: 0.29 seconds
+Client 17 total training time: 0.27 seconds
+Client 18 total training time: 0.29 seconds
+Client 19 total training time: 0.34 seconds
+Client training time statistics - Min: 0.20s, Max: 0.41s, Average: 0.31s
+Total training time for all clients: 6.22 seconds
+[BN] Client average: 20 retained models, 60 buffers
+FedEraser calibration time: 0.45 seconds
+Model evaluation time: 0.25 seconds
+Backdoor Recall (non-7 samples): 2.66%
+Backdoor Precision (predicted 7): 19.61%
+Round 1: Test Loss = 0.4240, Accuracy = 91.37%, Backdoor SR = 2.66%
+Client 0 total training time: 0.32 seconds
+Client 1 total training time: 0.31 seconds
+Client 2 total training time: 0.35 seconds
+Client 3 total training time: 0.23 seconds
+Client 4 total training time: 0.31 seconds
+Client 5 total training time: 0.24 seconds
+Client 6 total training time: 0.41 seconds
+Client 7 total training time: 0.41 seconds
+Client 8 total training time: 0.37 seconds
+Client 9 total training time: 0.19 seconds
+Client 10 total training time: 0.34 seconds
+Client 11 total training time: 0.24 seconds
+Client 12 total training time: 0.36 seconds
+Client 13 total training time: 0.34 seconds
+Client 14 total training time: 0.41 seconds
+Client 15 total training time: 0.27 seconds
+Client 16 total training time: 0.29 seconds
+Client 17 total training time: 0.29 seconds
+Client 18 total training time: 0.29 seconds
+Client 19 total training time: 0.34 seconds
+Client training time statistics - Min: 0.19s, Max: 0.41s, Average: 0.32s
+Total training time for all clients: 6.33 seconds
+[BN] Client average: 20 retained models, 60 buffers
+FedEraser calibration time: 0.41 seconds
+Model evaluation time: 0.25 seconds
+Backdoor Recall (non-7 samples): 0.95%
+Backdoor Precision (predicted 7): 8.01%
+Round 2: Test Loss = 0.2463, Accuracy = 95.04%, Backdoor SR = 0.95%
+Client 0 total training time: 0.32 seconds
+Client 1 total training time: 0.31 seconds
+Client 2 total training time: 0.33 seconds
+Client 3 total training time: 0.21 seconds
+Client 4 total training time: 0.29 seconds
+Client 5 total training time: 0.23 seconds
+Client 6 total training time: 0.41 seconds
+Client 7 total training time: 0.42 seconds
+Client 8 total training time: 0.38 seconds
+Client 9 total training time: 0.20 seconds
+Client 10 total training time: 0.34 seconds
+Client 11 total training time: 0.25 seconds
+Client 12 total training time: 0.36 seconds
+Client 13 total training time: 0.36 seconds
+Client 14 total training time: 0.43 seconds
+Client 15 total training time: 0.26 seconds
+Client 16 total training time: 0.29 seconds
+Client 17 total training time: 0.26 seconds
+Client 18 total training time: 0.28 seconds
+Client 19 total training time: 0.34 seconds
+Client training time statistics - Min: 0.20s, Max: 0.43s, Average: 0.31s
+Total training time for all clients: 6.29 seconds
+[BN] Client average: 20 retained models, 60 buffers
+FedEraser calibration time: 0.50 seconds
+Model evaluation time: 0.24 seconds
+Backdoor Recall (non-7 samples): 0.89%
+Backdoor Precision (predicted 7): 7.51%
+Round 3: Test Loss = 0.1973, Accuracy = 95.78%, Backdoor SR = 0.89%
+Client 0 total training time: 0.32 seconds
+Client 1 total training time: 0.31 seconds
+Client 2 total training time: 0.34 seconds
+Client 3 total training time: 0.21 seconds
+Client 4 total training time: 0.31 seconds
+Client 5 total training time: 0.24 seconds
+Client 6 total training time: 0.40 seconds
+Client 7 total training time: 0.41 seconds
+Client 8 total training time: 0.38 seconds
+Client 9 total training time: 0.19 seconds
+Client 10 total training time: 0.34 seconds
+Client 11 total training time: 0.24 seconds
+Client 12 total training time: 0.36 seconds
+Client 13 total training time: 0.33 seconds
+Client 14 total training time: 0.40 seconds
+Client 15 total training time: 0.26 seconds
+Client 16 total training time: 0.29 seconds
+Client 17 total training time: 0.26 seconds
+Client 18 total training time: 0.29 seconds
+Client 19 total training time: 0.34 seconds
+Client training time statistics - Min: 0.19s, Max: 0.41s, Average: 0.31s
+Total training time for all clients: 6.22 seconds
+[BN] Client average: 20 retained models, 60 buffers
+FedEraser calibration time: 0.56 seconds
+Model evaluation time: 0.25 seconds
+Backdoor Recall (non-7 samples): 0.97%
+Backdoor Precision (predicted 7): 8.06%
+Round 4: Test Loss = 0.1627, Accuracy = 96.35%, Backdoor SR = 0.97%
+Client 0 total training time: 0.31 seconds
+Client 1 total training time: 0.32 seconds
+Client 2 total training time: 0.34 seconds
+Client 3 total training time: 0.21 seconds
+Client 4 total training time: 0.30 seconds
+Client 5 total training time: 0.23 seconds
+Client 6 total training time: 0.41 seconds
+Client 7 total training time: 0.40 seconds
+Client 8 total training time: 0.37 seconds
+Client 9 total training time: 0.20 seconds
+Client 10 total training time: 0.34 seconds
+Client 11 total training time: 0.24 seconds
+Client 12 total training time: 0.36 seconds
+Client 13 total training time: 0.32 seconds
+Client 14 total training time: 0.39 seconds
+Client 15 total training time: 0.26 seconds
+Client 16 total training time: 0.29 seconds
+Client 17 total training time: 0.26 seconds
+Client 18 total training time: 0.28 seconds
+Client 19 total training time: 0.35 seconds
+Client training time statistics - Min: 0.20s, Max: 0.41s, Average: 0.31s
+Total training time for all clients: 6.19 seconds
+[BN] Client average: 20 retained models, 60 buffers
+FedEraser calibration time: 0.56 seconds
+Model evaluation time: 0.24 seconds
+Backdoor Recall (non-7 samples): 0.80%
+Backdoor Precision (predicted 7): 6.78%
+Round 5: Test Loss = 0.1343, Accuracy = 96.86%, Backdoor SR = 0.80%
+Client 0 total training time: 0.31 seconds
+Client 1 total training time: 0.31 seconds
+Client 2 total training time: 0.34 seconds
+Client 3 total training time: 0.21 seconds
+Client 4 total training time: 0.31 seconds
+Client 5 total training time: 0.24 seconds
+Client 6 total training time: 0.41 seconds
+Client 7 total training time: 0.57 seconds
+Client 8 total training time: 0.37 seconds
+Client 9 total training time: 0.19 seconds
+Client 10 total training time: 0.34 seconds
+Client 11 total training time: 0.24 seconds
+Client 12 total training time: 0.36 seconds
+Client 13 total training time: 0.33 seconds
+Client 14 total training time: 0.41 seconds
+Client 15 total training time: 0.28 seconds
+Client 16 total training time: 0.29 seconds
+Client 17 total training time: 0.27 seconds
+Client 18 total training time: 0.29 seconds
+Client 19 total training time: 0.35 seconds
+Client training time statistics - Min: 0.19s, Max: 0.57s, Average: 0.32s
+Total training time for all clients: 6.44 seconds
+[BN] Client average: 20 retained models, 60 buffers
+FedEraser calibration time: 0.88 seconds
+Model evaluation time: 0.25 seconds
+Backdoor Recall (non-7 samples): 0.49%
+Backdoor Precision (predicted 7): 4.21%
+Round 6: Test Loss = 0.1005, Accuracy = 97.38%, Backdoor SR = 0.49%
+Client 0 total training time: 0.32 seconds
+Client 1 total training time: 0.34 seconds
+Client 2 total training time: 0.36 seconds
+Client 3 total training time: 0.23 seconds
+Client 4 total training time: 0.34 seconds
+Client 5 total training time: 0.26 seconds
+Client 6 total training time: 0.44 seconds
+Client 7 total training time: 0.43 seconds
+Client 8 total training time: 0.39 seconds
+Client 9 total training time: 0.19 seconds
+Client 10 total training time: 0.33 seconds
+Client 11 total training time: 0.24 seconds
+Client 12 total training time: 0.35 seconds
+Client 13 total training time: 0.32 seconds
+Client 14 total training time: 0.39 seconds
+Client 15 total training time: 0.26 seconds
+Client 16 total training time: 0.28 seconds
+Client 17 total training time: 0.25 seconds
+Client 18 total training time: 0.29 seconds
+Client 19 total training time: 0.34 seconds
+Client training time statistics - Min: 0.19s, Max: 0.44s, Average: 0.32s
+Total training time for all clients: 6.36 seconds
+[BN] Client average: 20 retained models, 60 buffers
+FedEraser calibration time: 0.63 seconds
+Model evaluation time: 0.27 seconds
+Backdoor Recall (non-7 samples): 0.56%
+Backdoor Precision (predicted 7): 4.76%
+Round 7: Test Loss = 0.0858, Accuracy = 97.75%, Backdoor SR = 0.56%
+Client 0 total training time: 0.32 seconds
+Client 1 total training time: 0.33 seconds
+Client 2 total training time: 0.36 seconds
+Client 3 total training time: 0.24 seconds
+Client 4 total training time: 0.33 seconds
+Client 5 total training time: 0.24 seconds
+Client 6 total training time: 0.40 seconds
+Client 7 total training time: 0.40 seconds
+Client 8 total training time: 0.37 seconds
+Client 9 total training time: 0.19 seconds
+Client 10 total training time: 0.34 seconds
+Client 11 total training time: 0.24 seconds
+Client 12 total training time: 0.35 seconds
+Client 13 total training time: 0.33 seconds
+Client 14 total training time: 0.40 seconds
+Client 15 total training time: 0.26 seconds
+Client 16 total training time: 0.28 seconds
+Client 17 total training time: 0.27 seconds
+Client 18 total training time: 0.28 seconds
+Client 19 total training time: 0.34 seconds
+Client training time statistics - Min: 0.19s, Max: 0.40s, Average: 0.31s
+Total training time for all clients: 6.27 seconds
+[BN] Client average: 20 retained models, 60 buffers
+FedEraser calibration time: 0.57 seconds
+Model evaluation time: 0.25 seconds
+Backdoor Recall (non-7 samples): 1.21%
+Backdoor Precision (predicted 7): 9.72%
+Round 8: Test Loss = 0.1303, Accuracy = 96.55%, Backdoor SR = 1.21%
+Client 0 total training time: 0.32 seconds
+Client 1 total training time: 0.31 seconds
+Client 2 total training time: 0.35 seconds
+Client 3 total training time: 0.22 seconds
+Client 4 total training time: 0.31 seconds
+Client 5 total training time: 0.23 seconds
+Client 6 total training time: 0.41 seconds
+Client 7 total training time: 0.41 seconds
+Client 8 total training time: 0.38 seconds
+Client 9 total training time: 0.19 seconds
+Client 10 total training time: 0.33 seconds
+Client 11 total training time: 0.24 seconds
+Client 12 total training time: 0.36 seconds
+Client 13 total training time: 0.33 seconds
+Client 14 total training time: 0.39 seconds
+Client 15 total training time: 0.25 seconds
+Client 16 total training time: 0.29 seconds
+Client 17 total training time: 0.26 seconds
+Client 18 total training time: 0.28 seconds
+Client 19 total training time: 0.34 seconds
+Client training time statistics - Min: 0.19s, Max: 0.41s, Average: 0.31s
+Total training time for all clients: 6.20 seconds
+[BN] Client average: 20 retained models, 60 buffers
+FedEraser calibration time: 0.57 seconds
+Model evaluation time: 0.26 seconds
+Backdoor Recall (non-7 samples): 0.65%
+Backdoor Precision (predicted 7): 5.44%
+Round 9: Test Loss = 0.0945, Accuracy = 97.29%, Backdoor SR = 0.65%
+[FedEraser] Time: 72.12s
+[FedRecover] T=10, Tw=3, Tc=5, Tf=1, s=2, tau=1.47884
+Backdoor Recall (non-7 samples): 7.12%
+Backdoor Precision (predicted 7): 43.00%
+[FedRecover 1/10] warmup exact=20/20 abnormal=0 numerical=0 loss=1.4442 acc=54.29% BDSR=7.12%
+Backdoor Recall (non-7 samples): 2.03%
+Backdoor Precision (predicted 7): 15.80%
+[FedRecover 2/10] warmup exact=20/20 abnormal=0 numerical=0 loss=0.4256 acc=90.91% BDSR=2.03%
+Backdoor Recall (non-7 samples): 1.43%
+Backdoor Precision (predicted 7): 11.51%
+[FedRecover 3/10] warmup exact=20/20 abnormal=0 numerical=0 loss=0.2282 acc=94.53% BDSR=1.43%
+Backdoor Recall (non-7 samples): 2.78%
+Backdoor Precision (predicted 7): 20.05%
+[FedRecover 4/10] estimate exact=0/20 abnormal=0 numerical=0 loss=0.2918 acc=92.32% BDSR=2.78%
+Backdoor Recall (non-7 samples): 3.70%
+Backdoor Precision (predicted 7): 24.79%
+[FedRecover 5/10] estimate exact=3/20 abnormal=3 numerical=0 loss=0.2817 acc=91.74% BDSR=3.70%
+Backdoor Recall (non-7 samples): 12.68%
+Backdoor Precision (predicted 7): 52.71%
+[FedRecover 6/10] estimate exact=0/20 abnormal=0 numerical=0 loss=0.5765 acc=81.31% BDSR=12.68%
+Backdoor Recall (non-7 samples): 17.44%
+Backdoor Precision (predicted 7): 60.49%
+[FedRecover 7/10] estimate exact=0/20 abnormal=0 numerical=0 loss=0.5869 acc=80.82% BDSR=17.44%
+Backdoor Recall (non-7 samples): 5.21%
+Backdoor Precision (predicted 7): 31.24%
+[FedRecover 8/10] correction exact=20/20 abnormal=0 numerical=0 loss=0.0928 acc=97.29% BDSR=5.21%
+Backdoor Recall (non-7 samples): 6.25%
+Backdoor Precision (predicted 7): 35.31%
+[FedRecover 9/10] estimate exact=0/20 abnormal=0 numerical=0 loss=0.1226 acc=96.33% BDSR=6.25%
+Backdoor Recall (non-7 samples): 4.41%
+Backdoor Precision (predicted 7): 27.81%
+[FedRecover 10/10] final exact=20/20 abnormal=0 numerical=0 loss=0.0626 acc=98.09% BDSR=4.41%
+[FedRecover] SGD steps relative to retraining (18350): planned=20.00%, extra=0.66%, total=20.66%
+[FedRecover] Time: 62.64s
+[FedRecover] Planned epochs per retained client: 10, mean additional epochs: 0.30
+[FedRecover] Extra SGD steps from threshold violations: 122, numerical failures: 0
+[KD] Using 10734 clean-train samples for knowledge distillation
+[Debug][KD] Baseline printed (debug_baseline_only is ON), proceeding with KD training...
+Starting knowledge distillation training, total 10 epochs...
+Model evaluation time: 0.25 seconds
+Backdoor Recall (non-7 samples): 0.80%
+Backdoor Precision (predicted 7): 7.43%
+Epoch 1/10 - Train Loss: 0.2412, Test Loss: 0.7576, Test Accuracy: 87.80%
+Model evaluation time: 0.26 seconds
+Backdoor Recall (non-7 samples): 2.20%
+Backdoor Precision (predicted 7): 16.77%
+Epoch 2/10 - Train Loss: 0.0412, Test Loss: 0.4806, Test Accuracy: 92.79%
+Model evaluation time: 0.26 seconds
+Backdoor Recall (non-7 samples): 1.37%
+Backdoor Precision (predicted 7): 11.14%
+Epoch 3/10 - Train Loss: 0.0180, Test Loss: 0.3578, Test Accuracy: 94.02%
+Model evaluation time: 0.25 seconds
+Backdoor Recall (non-7 samples): 0.86%
+Backdoor Precision (predicted 7): 7.27%
+Epoch 4/10 - Train Loss: 0.0099, Test Loss: 0.2967, Test Accuracy: 95.21%
+Model evaluation time: 0.24 seconds
+Backdoor Recall (non-7 samples): 1.23%
+Backdoor Precision (predicted 7): 9.98%
+Epoch 5/10 - Train Loss: 0.0063, Test Loss: 0.2831, Test Accuracy: 94.84%
+Model evaluation time: 0.25 seconds
+Backdoor Recall (non-7 samples): 0.95%
+Backdoor Precision (predicted 7): 7.90%
+Epoch 6/10 - Train Loss: 0.0045, Test Loss: 0.2508, Test Accuracy: 95.41%
+Model evaluation time: 0.24 seconds
+Backdoor Recall (non-7 samples): 0.97%
+Backdoor Precision (predicted 7): 8.09%
+Epoch 7/10 - Train Loss: 0.0034, Test Loss: 0.2401, Test Accuracy: 95.37%
+Model evaluation time: 0.25 seconds
+Backdoor Recall (non-7 samples): 0.91%
+Backdoor Precision (predicted 7): 7.68%
+Epoch 8/10 - Train Loss: 0.0029, Test Loss: 0.2293, Test Accuracy: 95.51%
+Model evaluation time: 0.24 seconds
+Backdoor Recall (non-7 samples): 0.97%
+Backdoor Precision (predicted 7): 8.09%
+Epoch 9/10 - Train Loss: 0.0026, Test Loss: 0.2148, Test Accuracy: 95.69%
+Model evaluation time: 0.25 seconds
+Backdoor Recall (non-7 samples): 0.99%
+Backdoor Precision (predicted 7): 8.26%
+Epoch 10/10 - Train Loss: 0.0025, Test Loss: 0.2220, Test Accuracy: 95.28%
+Total knowledge distillation time: 18.03 seconds
+[KD] Time: 18.16s
+[Data Split] Using provided data: test=10000, kd=10734, val=3000
+Model loading time: 0.11 seconds
+History loading time: 4.85 seconds
+Loaded federated learning history, total rounds: 10, number of clients: 25
+FedEraser initialization time: 4.96 seconds
+[Debug][HybridEraser] Baseline printed (debug_baseline_only is ON), proceeding with training/aggregation...
+Backdoor Recall (non-7 samples): 0.00%
+Backdoor Precision (predicted 7): 0.00%
+[Hybrid Baseline] Test Loss: 2.8399, Accuracy: 9.58%, Backdoor SR: 0.00%
+
+--- Hybrid step 1/10 (history index 0) ---
+[BN] Client average: 20 retained models, 60 buffers
+[Client-Branch Evaluation before aggregation]
+Backdoor Recall (non-7 samples): 14.13%
+Backdoor Precision (predicted 7): 58.27%
+ClientBranch -> Test Loss: 1.2964, Accuracy: 52.78%, Backdoor Recall: 14.13%
+[KD] Using 10734 samples for knowledge distillation
+[KD Evaluation before aggregation]
+Backdoor Recall (non-7 samples): 2.20%
+Backdoor Precision (predicted 7): 16.77%
+KD -> Test Loss: 0.4806, Accuracy: 92.79%, Backdoor Recall: 2.20%
+[Dynamic Alpha] fed_acc=52.13%, kd_acc=91.57%, diff=-0.5488, fed_slope=0.00000, kd_slope=0.00000, phase=0.882, gain=1.50, bias=0.00
+[Dynamic Alpha] target=0.0641 (min=0.05, max=0.95), smoothed=0.4128, step<=±0.20 -> alpha=0.4128
+
+--- Hybrid step 2/10 (history index 1) ---
+Client 0 total training time: 0.34 seconds
+Client 1 total training time: 0.33 seconds
+Client 2 total training time: 0.35 seconds
+Client 3 total training time: 0.23 seconds
+Client 4 total training time: 0.32 seconds
+Client 5 total training time: 0.24 seconds
+Client 6 total training time: 0.41 seconds
+Client 7 total training time: 0.41 seconds
+Client 8 total training time: 0.38 seconds
+Client 9 total training time: 0.19 seconds
+Client 10 total training time: 0.34 seconds
+Client 11 total training time: 0.24 seconds
+Client 12 total training time: 0.35 seconds
+Client 13 total training time: 0.34 seconds
+Client 14 total training time: 0.40 seconds
+Client 15 total training time: 0.27 seconds
+Client 16 total training time: 0.29 seconds
+Client 17 total training time: 0.26 seconds
+Client 18 total training time: 0.29 seconds
+Client 19 total training time: 0.34 seconds
+Client training time statistics - Min: 0.19s, Max: 0.41s, Average: 0.32s
+Total training time for all clients: 6.31 seconds
+[BN] Client average: 20 retained models, 60 buffers
+FedEraser calibration time: 0.44 seconds
+[Client-Branch Evaluation before aggregation]
+Backdoor Recall (non-7 samples): 2.66%
+Backdoor Precision (predicted 7): 19.61%
+ClientBranch -> Test Loss: 0.4240, Accuracy: 91.37%, Backdoor Recall: 2.66%
+[KD] Using 10734 samples for knowledge distillation
+[KD Evaluation before aggregation]
+Backdoor Recall (non-7 samples): 0.84%
+Backdoor Precision (predicted 7): 7.10%
+KD -> Test Loss: 0.3004, Accuracy: 95.30%, Backdoor Recall: 0.84%
+[Dynamic Alpha] fed_acc=89.70%, kd_acc=94.20%, diff=-0.0489, fed_slope=11.27000, kd_slope=0.79000, phase=0.779, gain=1.50, bias=0.00
+[Dynamic Alpha] target=0.7577 (min=0.05, max=0.95), smoothed=0.4818, step<=±0.20 -> alpha=0.4818
+
+--- Hybrid step 3/10 (history index 2) ---
+Client 0 total training time: 0.31 seconds
+Client 1 total training time: 0.31 seconds
+Client 2 total training time: 0.33 seconds
+Client 3 total training time: 0.24 seconds
+Client 4 total training time: 0.30 seconds
+Client 5 total training time: 0.23 seconds
+Client 6 total training time: 0.39 seconds
+Client 7 total training time: 0.41 seconds
+Client 8 total training time: 0.37 seconds
+Client 9 total training time: 0.19 seconds
+Client 10 total training time: 0.33 seconds
+Client 11 total training time: 0.23 seconds
+Client 12 total training time: 0.35 seconds
+Client 13 total training time: 0.32 seconds
+Client 14 total training time: 0.39 seconds
+Client 15 total training time: 0.25 seconds
+Client 16 total training time: 0.28 seconds
+Client 17 total training time: 0.26 seconds
+Client 18 total training time: 0.29 seconds
+Client 19 total training time: 0.33 seconds
+Client training time statistics - Min: 0.19s, Max: 0.41s, Average: 0.31s
+Total training time for all clients: 6.14 seconds
+[BN] Client average: 20 retained models, 60 buffers
+FedEraser calibration time: 0.58 seconds
+[Client-Branch Evaluation before aggregation]
+Backdoor Recall (non-7 samples): 0.95%
+Backdoor Precision (predicted 7): 8.01%
+ClientBranch -> Test Loss: 0.2463, Accuracy: 95.04%, Backdoor Recall: 0.95%
+[KD] Using 10734 samples for knowledge distillation
+[KD Evaluation before aggregation]
+Backdoor Recall (non-7 samples): 0.86%
+Backdoor Precision (predicted 7): 7.24%
+KD -> Test Loss: 0.2527, Accuracy: 95.53%, Backdoor Recall: 0.86%
+[Dynamic Alpha] fed_acc=94.23%, kd_acc=94.40%, diff=-0.0018, fed_slope=10.25950, kd_slope=0.70150, phase=0.687, gain=1.50, bias=0.00
+[Dynamic Alpha] target=0.7566 (min=0.05, max=0.95), smoothed=0.5368, step<=±0.20 -> alpha=0.5368
+
+--- Hybrid step 4/10 (history index 3) ---
+Client 0 total training time: 0.31 seconds
+Client 1 total training time: 0.31 seconds
+Client 2 total training time: 0.33 seconds
+Client 3 total training time: 0.22 seconds
+Client 4 total training time: 0.32 seconds
+Client 5 total training time: 0.25 seconds
+Client 6 total training time: 0.42 seconds
+Client 7 total training time: 0.42 seconds
+Client 8 total training time: 0.37 seconds
+Client 9 total training time: 0.20 seconds
+Client 10 total training time: 0.35 seconds
+Client 11 total training time: 0.25 seconds
+Client 12 total training time: 0.37 seconds
+Client 13 total training time: 0.33 seconds
+Client 14 total training time: 0.40 seconds
+Client 15 total training time: 0.27 seconds
+Client 16 total training time: 0.30 seconds
+Client 17 total training time: 0.29 seconds
+Client 18 total training time: 0.30 seconds
+Client 19 total training time: 0.36 seconds
+Client training time statistics - Min: 0.20s, Max: 0.42s, Average: 0.32s
+Total training time for all clients: 6.37 seconds
+[BN] Client average: 20 retained models, 60 buffers
+FedEraser calibration time: 0.62 seconds
+[Client-Branch Evaluation before aggregation]
+Backdoor Recall (non-7 samples): 0.89%
+Backdoor Precision (predicted 7): 7.51%
+ClientBranch -> Test Loss: 0.1973, Accuracy: 95.78%, Backdoor Recall: 0.89%
+[KD] Using 10734 samples for knowledge distillation
+[KD Evaluation before aggregation]
+Backdoor Recall (non-7 samples): 0.95%
+Backdoor Precision (predicted 7): 7.93%
+KD -> Test Loss: 0.2367, Accuracy: 95.38%, Backdoor Recall: 0.95%
+[Dynamic Alpha] fed_acc=95.17%, kd_acc=94.60%, diff=0.0060, fed_slope=9.09110, kd_slope=0.63070, phase=0.607, gain=1.50, bias=0.00
+[Dynamic Alpha] target=0.7307 (min=0.05, max=0.95), smoothed=0.5756, step<=±0.20 -> alpha=0.5756
+
+--- Hybrid step 5/10 (history index 4) ---
+Client 0 total training time: 0.33 seconds
+Client 1 total training time: 0.33 seconds
+Client 2 total training time: 0.35 seconds
+Client 3 total training time: 0.23 seconds
+Client 4 total training time: 0.31 seconds
+Client 5 total training time: 0.24 seconds
+Client 6 total training time: 0.41 seconds
+Client 7 total training time: 0.43 seconds
+Client 8 total training time: 0.38 seconds
+Client 9 total training time: 0.20 seconds
+Client 10 total training time: 0.36 seconds
+Client 11 total training time: 0.26 seconds
+Client 12 total training time: 0.37 seconds
+Client 13 total training time: 0.35 seconds
+Client 14 total training time: 0.58 seconds
+Client 15 total training time: 0.28 seconds
+Client 16 total training time: 0.29 seconds
+Client 17 total training time: 0.28 seconds
+Client 18 total training time: 0.30 seconds
+Client 19 total training time: 0.35 seconds
+Client training time statistics - Min: 0.20s, Max: 0.58s, Average: 0.33s
+Total training time for all clients: 6.62 seconds
+[BN] Client average: 20 retained models, 60 buffers
+FedEraser calibration time: 0.54 seconds
+[Client-Branch Evaluation before aggregation]
+Backdoor Recall (non-7 samples): 0.97%
+Backdoor Precision (predicted 7): 8.06%
+ClientBranch -> Test Loss: 0.1627, Accuracy: 96.35%, Backdoor Recall: 0.97%
+[KD] Using 10734 samples for knowledge distillation
+[KD Evaluation before aggregation]
+Backdoor Recall (non-7 samples): 0.94%
+Backdoor Precision (predicted 7): 7.84%
+KD -> Test Loss: 0.2242, Accuracy: 95.29%, Backdoor Recall: 0.94%
+[Dynamic Alpha] fed_acc=95.90%, kd_acc=94.30%, diff=0.0168, fed_slope=8.05533, kd_slope=0.53612, phase=0.535, gain=1.50, bias=0.00
+[Dynamic Alpha] target=0.7088 (min=0.05, max=0.95), smoothed=0.6022, step<=±0.20 -> alpha=0.6022
+[BN] Fused client and student buffers at step 5
+[Aggregation] Fused step 5 with alpha=0.6022
+Backdoor Recall (non-7 samples): 1.11%
+Backdoor Precision (predicted 7): 9.17%
+[Aggregation Evaluation] Step 5: Test Loss = 0.2039, Test Accuracy = 95.69%, Backdoor Recall = 1.11%
+
+--- Hybrid step 6/10 (history index 5) ---
+Client 0 total training time: 0.34 seconds
+Client 1 total training time: 0.31 seconds
+Client 2 total training time: 0.35 seconds
+Client 3 total training time: 0.22 seconds
+Client 4 total training time: 0.31 seconds
+Client 5 total training time: 0.23 seconds
+Client 6 total training time: 0.40 seconds
+Client 7 total training time: 0.41 seconds
+Client 8 total training time: 0.38 seconds
+Client 9 total training time: 0.19 seconds
+Client 10 total training time: 0.35 seconds
+Client 11 total training time: 0.24 seconds
+Client 12 total training time: 0.36 seconds
+Client 13 total training time: 0.32 seconds
+Client 14 total training time: 0.40 seconds
+Client 15 total training time: 0.27 seconds
+Client 16 total training time: 0.29 seconds
+Client 17 total training time: 0.27 seconds
+Client 18 total training time: 0.29 seconds
+Client 19 total training time: 0.35 seconds
+Client training time statistics - Min: 0.19s, Max: 0.41s, Average: 0.31s
+Total training time for all clients: 6.28 seconds
+[BN] Client average: 20 retained models, 60 buffers
+FedEraser calibration time: 0.65 seconds
+[Client-Branch Evaluation before aggregation]
+Backdoor Recall (non-7 samples): 0.52%
+Backdoor Precision (predicted 7): 4.53%
+ClientBranch -> Test Loss: 0.1273, Accuracy: 97.08%, Backdoor Recall: 0.52%
+[KD] Using 10734 samples for knowledge distillation
+[KD Evaluation before aggregation]
+Backdoor Recall (non-7 samples): 0.94%
+Backdoor Precision (predicted 7): 7.81%
+KD -> Test Loss: 0.2070, Accuracy: 95.25%, Backdoor Recall: 0.94%
+[Dynamic Alpha] fed_acc=96.63%, kd_acc=94.40%, diff=0.0234, fed_slope=7.18098, kd_slope=0.47023, phase=0.472, gain=1.50, bias=0.00
+[Dynamic Alpha] target=0.6871 (min=0.05, max=0.95), smoothed=0.6192, step<=±0.20 -> alpha=0.6192
+
+--- Hybrid step 7/10 (history index 6) ---
+Client 0 total training time: 0.33 seconds
+Client 1 total training time: 0.33 seconds
+Client 2 total training time: 0.36 seconds
+Client 3 total training time: 0.22 seconds
+Client 4 total training time: 0.31 seconds
+Client 5 total training time: 0.24 seconds
+Client 6 total training time: 0.41 seconds
+Client 7 total training time: 0.41 seconds
+Client 8 total training time: 0.37 seconds
+Client 9 total training time: 0.20 seconds
+Client 10 total training time: 0.34 seconds
+Client 11 total training time: 0.24 seconds
+Client 12 total training time: 0.36 seconds
+Client 13 total training time: 0.34 seconds
+Client 14 total training time: 0.39 seconds
+Client 15 total training time: 0.26 seconds
+Client 16 total training time: 0.28 seconds
+Client 17 total training time: 0.27 seconds
+Client 18 total training time: 0.30 seconds
+Client 19 total training time: 0.35 seconds
+Client training time statistics - Min: 0.20s, Max: 0.41s, Average: 0.32s
+Total training time for all clients: 6.31 seconds
+[BN] Client average: 20 retained models, 60 buffers
+FedEraser calibration time: 0.60 seconds
+[Client-Branch Evaluation before aggregation]
+Backdoor Recall (non-7 samples): 0.48%
+Backdoor Precision (predicted 7): 4.13%
+ClientBranch -> Test Loss: 0.1028, Accuracy: 97.36%, Backdoor Recall: 0.48%
+[KD] Using 10734 samples for knowledge distillation
+[KD Evaluation before aggregation]
+Backdoor Recall (non-7 samples): 1.10%
+Backdoor Precision (predicted 7): 9.05%
+KD -> Test Loss: 0.1900, Accuracy: 95.52%, Backdoor Recall: 1.10%
+[Dynamic Alpha] fed_acc=97.17%, kd_acc=94.93%, diff=0.0233, fed_slope=5.47469, kd_slope=0.37316, phase=0.417, gain=1.50, bias=0.00
+[Dynamic Alpha] target=0.6650 (min=0.05, max=0.95), smoothed=0.6284, step<=±0.20 -> alpha=0.6284
+
+--- Hybrid step 8/10 (history index 7) ---
+Client 0 total training time: 0.33 seconds
+Client 1 total training time: 0.32 seconds
+Client 2 total training time: 0.35 seconds
+Client 3 total training time: 0.22 seconds
+Client 4 total training time: 0.31 seconds
+Client 5 total training time: 0.24 seconds
+Client 6 total training time: 0.41 seconds
+Client 7 total training time: 0.41 seconds
+Client 8 total training time: 0.37 seconds
+Client 9 total training time: 0.20 seconds
+Client 10 total training time: 0.34 seconds
+Client 11 total training time: 0.24 seconds
+Client 12 total training time: 0.37 seconds
+Client 13 total training time: 0.33 seconds
+Client 14 total training time: 0.41 seconds
+Client 15 total training time: 0.27 seconds
+Client 16 total training time: 0.30 seconds
+Client 17 total training time: 0.27 seconds
+Client 18 total training time: 0.29 seconds
+Client 19 total training time: 0.35 seconds
+Client training time statistics - Min: 0.20s, Max: 0.41s, Average: 0.32s
+Total training time for all clients: 6.31 seconds
+[BN] Client average: 20 retained models, 60 buffers
+FedEraser calibration time: 0.67 seconds
+[Client-Branch Evaluation before aggregation]
+Backdoor Recall (non-7 samples): 0.49%
+Backdoor Precision (predicted 7): 4.20%
+ClientBranch -> Test Loss: 0.0891, Accuracy: 97.77%, Backdoor Recall: 0.49%
+[KD] Using 10734 samples for knowledge distillation
+[KD Evaluation before aggregation]
+Backdoor Recall (non-7 samples): 0.99%
+Backdoor Precision (predicted 7): 8.18%
+KD -> Test Loss: 0.1724, Accuracy: 95.98%, Backdoor Recall: 0.99%
+[Dynamic Alpha] fed_acc=97.50%, kd_acc=95.53%, diff=0.0204, fed_slope=4.02828, kd_slope=0.32921, phase=0.368, gain=1.50, bias=0.00
+[Dynamic Alpha] target=0.6447 (min=0.05, max=0.95), smoothed=0.6316, step<=±0.20 -> alpha=0.6316
+
+--- Hybrid step 9/10 (history index 8) ---
+Client 0 total training time: 0.31 seconds
+Client 1 total training time: 0.31 seconds
+Client 2 total training time: 0.34 seconds
+Client 3 total training time: 0.21 seconds
+Client 4 total training time: 0.29 seconds
+Client 5 total training time: 0.23 seconds
+Client 6 total training time: 0.42 seconds
+Client 7 total training time: 0.40 seconds
+Client 8 total training time: 0.38 seconds
+Client 9 total training time: 0.20 seconds
+Client 10 total training time: 0.34 seconds
+Client 11 total training time: 0.25 seconds
+Client 12 total training time: 0.35 seconds
+Client 13 total training time: 0.32 seconds
+Client 14 total training time: 0.39 seconds
+Client 15 total training time: 0.27 seconds
+Client 16 total training time: 0.28 seconds
+Client 17 total training time: 0.26 seconds
+Client 18 total training time: 0.28 seconds
+Client 19 total training time: 0.35 seconds
+Client training time statistics - Min: 0.20s, Max: 0.42s, Average: 0.31s
+Total training time for all clients: 6.20 seconds
+[BN] Client average: 20 retained models, 60 buffers
+FedEraser calibration time: 0.58 seconds
+[Client-Branch Evaluation before aggregation]
+Backdoor Recall (non-7 samples): 1.15%
+Backdoor Precision (predicted 7): 9.25%
+ClientBranch -> Test Loss: 0.1217, Accuracy: 96.83%, Backdoor Recall: 1.15%
+[KD] Using 10734 samples for knowledge distillation
+[KD Evaluation before aggregation]
+Backdoor Recall (non-7 samples): 0.97%
+Backdoor Precision (predicted 7): 8.02%
+KD -> Test Loss: 0.1695, Accuracy: 96.00%, Backdoor Recall: 0.97%
+[Dynamic Alpha] fed_acc=96.47%, kd_acc=95.47%, diff=0.0104, fed_slope=2.89780, kd_slope=0.28245, phase=0.325, gain=1.50, bias=0.00
+[Dynamic Alpha] target=0.6248 (min=0.05, max=0.95), smoothed=0.6303, step<=±0.20 -> alpha=0.6303
+
+--- Hybrid step 10/10 (history index 9) ---
+Client 0 total training time: 0.32 seconds
+Client 1 total training time: 0.32 seconds
+Client 2 total training time: 0.34 seconds
+Client 3 total training time: 0.22 seconds
+Client 4 total training time: 0.29 seconds
+Client 5 total training time: 0.23 seconds
+Client 6 total training time: 0.40 seconds
+Client 7 total training time: 0.39 seconds
+Client 8 total training time: 0.37 seconds
+Client 9 total training time: 0.19 seconds
+Client 10 total training time: 0.34 seconds
+Client 11 total training time: 0.24 seconds
+Client 12 total training time: 0.36 seconds
+Client 13 total training time: 0.34 seconds
+Client 14 total training time: 0.38 seconds
+Client 15 total training time: 0.26 seconds
+Client 16 total training time: 0.28 seconds
+Client 17 total training time: 0.27 seconds
+Client 18 total training time: 0.29 seconds
+Client 19 total training time: 0.34 seconds
+Client training time statistics - Min: 0.19s, Max: 0.40s, Average: 0.31s
+Total training time for all clients: 6.17 seconds
+[BN] Client average: 20 retained models, 60 buffers
+FedEraser calibration time: 0.59 seconds
+[Client-Branch Evaluation before aggregation]
+Backdoor Recall (non-7 samples): 0.64%
+Backdoor Precision (predicted 7): 5.32%
+ClientBranch -> Test Loss: 0.0936, Accuracy: 97.29%, Backdoor Recall: 0.64%
+[KD] Using 10734 samples for knowledge distillation
+[KD Evaluation before aggregation]
+Backdoor Recall (non-7 samples): 0.81%
+Backdoor Precision (predicted 7): 6.85%
+KD -> Test Loss: 0.1666, Accuracy: 96.01%, Backdoor Recall: 0.81%
+[Dynamic Alpha] fed_acc=97.17%, kd_acc=95.43%, diff=0.0180, fed_slope=2.10446, kd_slope=0.26571, phase=0.287, gain=1.50, bias=0.00
+[Dynamic Alpha] target=0.6121 (min=0.05, max=0.95), smoothed=0.6266, step<=±0.20 -> alpha=0.6266
+[BN] Fused client and student buffers at step 10
+[Aggregation] Fused step 10 with alpha=0.6266
+Backdoor Recall (non-7 samples): 0.70%
+Backdoor Precision (predicted 7): 5.90%
+[Aggregation Evaluation] Step 10: Test Loss = 0.1049, Test Accuracy = 97.26%, Backdoor Recall = 0.70%
+[HybridEraser] Time: 107.13s
+
+Unlearning phase completed!
+STAGE Unlearning finished after 538.65s
+STAGE Retrain started after 538.65s
+Starting Retrain on the original retained client partitions...
+
+--- Retrain Round 1/10 ---
+Backdoor Recall (non-7 samples): 14.13%
+Backdoor Precision (predicted 7): 58.27%
+Retrain Test Accuracy: 52.78% | Loss: 1.2964 | Backdoor SR: 14.13%
+
+--- Retrain Round 2/10 ---
+Backdoor Recall (non-7 samples): 1.87%
+Backdoor Precision (predicted 7): 14.51%
+Retrain Test Accuracy: 94.47% | Loss: 0.2110 | Backdoor SR: 1.87%
+
+--- Retrain Round 3/10 ---
+Backdoor Recall (non-7 samples): 0.94%
+Backdoor Precision (predicted 7): 7.73%
+Retrain Test Accuracy: 96.76% | Loss: 0.1145 | Backdoor SR: 0.94%
+
+--- Retrain Round 4/10 ---
+Backdoor Recall (non-7 samples): 1.40%
+Backdoor Precision (predicted 7): 11.06%
+Retrain Test Accuracy: 96.14% | Loss: 0.1253 | Backdoor SR: 1.40%
+
+--- Retrain Round 5/10 ---
+Backdoor Recall (non-7 samples): 0.65%
+Backdoor Precision (predicted 7): 5.43%
+Retrain Test Accuracy: 97.63% | Loss: 0.0774 | Backdoor SR: 0.65%
+
+--- Retrain Round 6/10 ---
+Backdoor Recall (non-7 samples): 0.69%
+Backdoor Precision (predicted 7): 5.78%
+Retrain Test Accuracy: 97.58% | Loss: 0.0781 | Backdoor SR: 0.69%
+
+--- Retrain Round 7/10 ---
+Backdoor Recall (non-7 samples): 0.52%
+Backdoor Precision (predicted 7): 4.43%
+Retrain Test Accuracy: 98.00% | Loss: 0.0614 | Backdoor SR: 0.52%
+
+--- Retrain Round 8/10 ---
+Backdoor Recall (non-7 samples): 0.47%
+Backdoor Precision (predicted 7): 3.97%
+Retrain Test Accuracy: 98.13% | Loss: 0.0585 | Backdoor SR: 0.47%
+
+--- Retrain Round 9/10 ---
+Backdoor Recall (non-7 samples): 0.45%
+Backdoor Precision (predicted 7): 3.78%
+Retrain Test Accuracy: 98.16% | Loss: 0.0554 | Backdoor SR: 0.45%
+
+--- Retrain Round 10/10 ---
+Backdoor Recall (non-7 samples): 0.56%
+Backdoor Precision (predicted 7): 4.69%
+Retrain Test Accuracy: 97.88% | Loss: 0.0623 | Backdoor SR: 0.56%
+Retrain finished and saved.
+retrain time: 204.6744s
+STAGE Retrain finished after 743.45s
+STAGE Excel started after 743.45s
+Results have been saved to ./results.xlsx
+STAGE Excel finished after 743.52s
+ALL_STAGES_FINISHED

@@ -1,0 +1,75 @@
+--- Cell 0 (stdout) ---
+Drive already mounted at <storage>; to attempt to forcibly remount, call drive.mount("<storage>", force_remount=True).
+Current working directory: <workspace>
+Python exe: <python>
+PyTorch: 2.9.0+cu126
+torch.version.cuda: 12.6
+CUDA available: True
+CUDA_VISIBLE_DEVICES: None
+GPU: NVIDIA A100-SXM4-80GB
+
+--- Cell 2 (stdout) ---
+Python exe: <python>
+PyTorch: 2.9.0+cu126
+torch.version.cuda: 12.6
+CUDA available: True
+CUDA_VISIBLE_DEVICES: None
+GPU: NVIDIA A100-SXM4-80GB
+
+--- Cell 3 (stdout) ---
+Deleted directory: fl_history
+Deleted directory: models
+Directory not found or already deleted: triggered
+
+--- Cell 8 (stdout) ---
+Creating VAL from CLEAN TRAINSET; KD will be built by concatenating selected clean clients after partitioning and poisoning (IID/Dirichlet)
+
+验证IID分布 (CLEAN TRAINSET):
+验证集 (5640样本) 类别分布: {0: 120, 1: 120, 2: 120, 3: 120, 4: 120, 5: 120, 6: 120, 7: 120, 8: 120, 9: 120, 10: 120, 11: 120, 12: 120, 13: 120, 14: 120, 15: 120, 16: 120, 17: 120, 18: 120, 19: 120, 20: 120, 21: 120, 22: 120, 23: 120, 24: 120, 25: 120, 26: 120, 27: 120, 28: 120, 29: 120, 30: 120, 31: 120, 32: 120, 33: 120, 34: 120, 35: 120, 36: 120, 37: 120, 38: 120, 39: 120, 40: 120, 41: 120, 42: 120, 43: 120, 44: 120, 45: 120, 46: 120}
+验证集 类别比例: {0: '2.1%', 1: '2.1%', 2: '2.1%', 3: '2.1%', 4: '2.1%', 5: '2.1%', 6: '2.1%', 7: '2.1%', 8: '2.1%', 9: '2.1%', 10: '2.1%', 11: '2.1%', 12: '2.1%', 13: '2.1%', 14: '2.1%', 15: '2.1%', 16: '2.1%', 17: '2.1%', 18: '2.1%', 19: '2.1%', 20: '2.1%', 21: '2.1%', 22: '2.1%', 23: '2.1%', 24: '2.1%', 25: '2.1%', 26: '2.1%', 27: '2.1%', 28: '2.1%', 29: '2.1%', 30: '2.1%', 31: '2.1%', 32: '2.1%', 33: '2.1%', 34: '2.1%', 35: '2.1%', 36: '2.1%', 37: '2.1%', 38: '2.1%', 39: '2.1%', 40: '2.1%', 41: '2.1%', 42: '2.1%', 43: '2.1%', 44: '2.1%', 45: '2.1%', 46: '2.1%'}
+Implementing backdoor attack on client 0
+Backdoor parameters for client 0: target_label=7, poison_ratio=0.3, trigger_pattern=square, trigger_size=5
+Implementing backdoor attack on client 1
+Backdoor parameters for client 1: target_label=7, poison_ratio=0.3, trigger_pattern=square, trigger_size=5
+[KD] Using clean clients (by position): [0, 1] -> client IDs: [2, 3]
+test(full)=18800, kd=23820, val=5640.
+
+--- Cell 9 (stdout) ---
+
+--- Round 1 ---
+Backdoor Recall (non-7 samples): 6.49%
+Backdoor Precision (predicted 7): 77.28%
+Test Loss: 3.6521 | Test Accuracy: 8.40% | BDSR: 6.49%
+Saved complete history to <storage>/fl_history/complete_history_r0-r0.pkl
+
+--- Round 2 ---
+Backdoor Recall (non-7 samples): 1.61%
+Backdoor Precision (predicted 7): 42.53%
+Test Loss: 0.5800 | Test Accuracy: 81.94% | BDSR: 1.61%
+Saved complete history to <storage>/fl_history/complete_history_r0-r1.pkl
+
+--- Round 3 ---
+Backdoor Recall (non-7 samples): 7.43%
+Backdoor Precision (predicted 7): 77.36%
+Test Loss: 0.5170 | Test Accuracy: 84.09% | BDSR: 7.43%
+Saved complete history to <storage>/fl_history/complete_history_r0-r2.pkl
+
+--- Round 4 ---
+Backdoor Recall (non-7 samples): 27.01%
+Backdoor Precision (predicted 7): 92.55%
+Test Loss: 0.4952 | Test Accuracy: 85.05% | BDSR: 27.01%
+Saved complete history to <storage>/fl_history/complete_history_r0-r3.pkl
+
+--- Round 5 ---
+Backdoor Recall (non-7 samples): 58.50%
+Backdoor Precision (predicted 7): 96.42%
+Test Loss: 0.4769 | Test Accuracy: 86.11% | BDSR: 58.50%
+Saved complete history to <storage>/fl_history/complete_history_r0-r4.pkl
+
+--- Round 6 ---
+Backdoor Recall (non-7 samples): 74.59%
+Backdoor Precision (predicted 7): 97.17%
+Test Loss: 0.4586 | Test Accuracy: 86.84% | BDSR: 74.59%
+Saved complete history to <storage>/fl_history/complete_history_r0-r5.pkl
+
+--- Round 7 ---

@@ -1,0 +1,69 @@
+{
+  "metrics": {
+    "Train": {
+      "ACC": 81.40957446808511,
+      "BSR": 96.6413043478261
+    },
+    "Retrain": {
+      "ACC": 79.95212765957447,
+      "BSR": 0.3206521739130435
+    },
+    "FedEraser": {
+      "ACC": 62.49468085106383,
+      "BSR": 1.342391304347826
+    },
+    "FedRecover": {
+      "ACC": 78.92553191489361,
+      "BSR": 0.358695652173913
+    },
+    "KD": {
+      "ACC": 76.34574468085107,
+      "BSR": 0.6630434782608695
+    },
+    "FedRecall": {
+      "ACC": 75.14893617021276,
+      "BSR": 0.9782608695652174
+    }
+  },
+  "rows": {
+    "Train": 10,
+    "Retrain": 10,
+    "FedEraser": 11,
+    "FedRecover": 10,
+    "KD": 20,
+    "HybridEraser": 2,
+    "Hybrid_Alpha": 10,
+    "Config": 66,
+    "FedRecover_Cost": 16
+  },
+  "models": {
+    "Train": "models/emnist_balanced_model.pth",
+    "Retrain": "retrained_model_clean_only.pth",
+    "FedEraser": "models/unlearned/federaser_emnist_balanced.pth",
+    "FedRecover": "models/unlearned/fedrecover_emnist_balanced.pth",
+    "KD": "models/unlearned/kd_emnist_balanced.pth",
+    "FedRecall": "models/unlearned/hybrideraser_emnist_balanced.pth"
+  },
+  "id": "E2-05",
+  "paper_ids": [
+    "E2-05"
+  ],
+  "verified_utc": "2026-12-18T09:28:18.356501+00:00",
+  "sha256": {
+    "requested.json": "fdcd9c1815cae926408d0557acb257f7c015086a019c6c1bacfae5d6029c8982",
+    "parameters.json": "89ab7bf76b825a6a353d843a92c88ebac920d999a4c44b90cea271e6a07a3ed6",
+    "environment.json": "0b68fc62de6dd9ce9edd201989c3346aef02c9193d480ba161f031e202a26fbd",
+    "partitions.npz": "aa648c67da77e6a7d9c8b035b96f339d88766399ac8d1208e23c0a60202a4275",
+    "run.log": "867c50672d26f3d2249c46295cb10fd404fc2cab33b6c1636b5daeb4a41f7cff",
+    "train_metrics.json": "6c1a5760e5da12b3feea373820e12addb0ab5d7b1fb6e0f15dba684664fb3fe6",
+    "fedrecover.json": "5df218dd1ebf4f1caeea22d9b00596d138a6c100e78be0ef92664ec0c2826a2b",
+    "runtime.json": "9b6b610a73519942ad0c2292407708375753ba3203dcaad649744707ff637165",
+    "results.xlsx": "188e07591879162f20c903621c7659d966a07ed8c77b607bb8e092b5aef2eca6",
+    "models/emnist_balanced_model.pth": "8f9b29f655d94c08dc3ab59efa3642041467800b17c5622c7ad1590e817bf90c",
+    "retrained_model_clean_only.pth": "bf6205b01b274b376dd3c78c29071670463523652c38b08136776a42b564886f",
+    "models/unlearned/federaser_emnist_balanced.pth": "6f59d8358242bf6a968bfcc71957884f3b64e388b5575700957f0ba492f5f836",
+    "models/unlearned/fedrecover_emnist_balanced.pth": "5ab235f88f7a55f734482e0c1fb3db0b8c7d7b7abe73168dbabf6c423509e6bf",
+    "models/unlearned/kd_emnist_balanced.pth": "6867efeb32798c7d68ee34febfe489502ae224693321855cc73954fea0119cee",
+    "models/unlearned/hybrideraser_emnist_balanced.pth": "449119d4df4cf4bbcc53a625dd64e9aabd63703464f6e6d3f913728c709121ba"
+  }
+}

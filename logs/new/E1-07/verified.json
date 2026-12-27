@@ -1,0 +1,69 @@
+{
+  "metrics": {
+    "Train": {
+      "ACC": 87.64893617021276,
+      "BSR": 98.72826086956522
+    },
+    "Retrain": {
+      "ACC": 87.29787234042553,
+      "BSR": 0.1358695652173913
+    },
+    "FedEraser": {
+      "ACC": 86.42553191489361,
+      "BSR": 0.1793478260869565
+    },
+    "FedRecover": {
+      "ACC": 87.03191489361703,
+      "BSR": 0.1630434782608696
+    },
+    "KD": {
+      "ACC": 83.34574468085107,
+      "BSR": 0.1467391304347826
+    },
+    "FedRecall": {
+      "ACC": 84.98404255319149,
+      "BSR": 0.1847826086956522
+    }
+  },
+  "rows": {
+    "Train": 10,
+    "Retrain": 10,
+    "FedEraser": 11,
+    "FedRecover": 10,
+    "KD": 20,
+    "HybridEraser": 2,
+    "Hybrid_Alpha": 10,
+    "Config": 66,
+    "FedRecover_Cost": 16
+  },
+  "models": {
+    "Train": "models/emnist_balanced_model.pth",
+    "Retrain": "retrained_model_clean_only.pth",
+    "FedEraser": "models/unlearned/federaser_emnist_balanced.pth",
+    "FedRecover": "models/unlearned/fedrecover_emnist_balanced.pth",
+    "KD": "models/unlearned/kd_emnist_balanced.pth",
+    "FedRecall": "models/unlearned/hybrideraser_emnist_balanced.pth"
+  },
+  "id": "E1-07",
+  "paper_ids": [
+    "E1-07"
+  ],
+  "verified_utc": "2026-12-18T10:30:55.168338+00:00",
+  "sha256": {
+    "requested.json": "ade5bca2bf0ca37db9f7919c7816da33ed6e075c50be68142ccc398c17a3e0fe",
+    "parameters.json": "85b7ffc4caf235c4a65709bdf12debe70ad9bb75ba936e1bf6464f4996871664",
+    "environment.json": "17c17ff15759078db649490ed5545eeda12c5263670ef9e6104307cde46e1ac4",
+    "partitions.npz": "ff7b30095eef043dd5449afa5b738873620a92398160d225d0ebf641fc270cb3",
+    "run.log": "4ad51370be4d15c5b08c262b0247a2117bc6ccd603f733166c0309a9997eb3c8",
+    "train_metrics.json": "2e5143f994092bdcddbab4bfdf8430d40cb705b32134053caf8d2b0acf9eeb15",
+    "fedrecover.json": "c72236a1c9d9eb39c4ad81c2783a65c3abf573a6f8d13697220c385e1aa7a0b9",
+    "runtime.json": "2806837dd439ec42290acc340b2e78e7c6c3fabecc7114d591e1a744a71f25d0",
+    "results.xlsx": "e17de39c2d9efde7277856c11984a22b919a320876821798a6f1a32a1d58f60c",
+    "models/emnist_balanced_model.pth": "94b3eaad27eeb255f6fa0510a52355472446d05f9bb7dc37b2500bbb712914e1",
+    "retrained_model_clean_only.pth": "2d6140a85d67db1bde87fa63c06be269e096aa0ade1684425354b3b1acc8e275",
+    "models/unlearned/federaser_emnist_balanced.pth": "14affa679448ad963f186fb54f848700b06faa3332bf8b3be88b9987a58b81f0",
+    "models/unlearned/fedrecover_emnist_balanced.pth": "4f6eef9c65d7f00a3adb22660e6546f66e6f894402ff2b7595dacd5a47e027f5",
+    "models/unlearned/kd_emnist_balanced.pth": "b505fb1167ebcd9c852e0abec1bf6e9a350963db7c1d7e4c551d5ac256dbf145",
+    "models/unlearned/hybrideraser_emnist_balanced.pth": "35ae25cadc7753322f1e4cedce27a7b4b79e361d7ffc4f5d7303dbec2b92a85e"
+  }
+}

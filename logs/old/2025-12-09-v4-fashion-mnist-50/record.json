@@ -1,0 +1,203 @@
+{
+  "version": 4,
+  "modified_utc": "2025-12-09T03:06:24.309Z",
+  "bytes": 159864,
+  "sha256": "4b87fb18c6ddd0f8c3d744e9dc85bfd58e4cdf3498896a669d6d195d5c240882",
+  "saved_config": {
+    "dataset": "emnist_balanced",
+    "model_name": "resnet18",
+    "num_clients": 50,
+    "batch_size": 128,
+    "partition_type": "non-iid",
+    "epochs": 10,
+    "rounds": 10,
+    "lr": 0.01,
+    "momentum": 0.9,
+    "save_dir": "./models",
+    "history_dir": "./fl_history",
+    "backdoor_client": 0,
+    "backdoor_target": 7,
+    "backdoor_ratio": 0.3,
+    "backdoor_pattern": "square",
+    "backdoor_size": 5,
+    "backdoor_config": {
+      "0": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      },
+      "1": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      },
+      "2": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      },
+      "3": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      },
+      "4": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      },
+      "5": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      },
+      "6": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      },
+      "7": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      },
+      "8": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      },
+      "9": {
+        "target_label": 7,
+        "poison_ratio": 0.3,
+        "trigger_pattern": "square",
+        "trigger_size": 5
+      }
+    },
+    "unlearn_method": "all",
+    "unlearn_clients": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "federaser_epochs": 2,
+    "federaser_max_rounds": 40,
+    "fedrecover_warmup_rounds": 1,
+    "fedrecover_correction_period": 5,
+    "fedrecover_final_tuning_rounds": 1,
+    "fedrecover_buffer_size": 5,
+    "fedrecover_abnorm_threshold": 40,
+    "fedrecover_specific_rounds": null,
+    "fedrecover_epochs": 5,
+    "kd_epochs": 20,
+    "kd_temperature": 0.5,
+    "kd_lr": 0.01,
+    "kd_alpha": 1,
+    "kd_clean_clients": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "hybrid_branch": "federaser+kd",
+    "hybrid_kd_epochs_per_round": 2,
+    "hybrid_aggregation_interval": 1,
+    "retrain_rounds": 10,
+    "perform_retrain": true,
+    "skip_training": false,
+    "model_path": "./models/mnist_model.pth",
+    "history_path": "./fl_history/complete_history_r0-r9.pkl",
+    "cut_ratio": 1,
+    "dirichlet_alpha": 0.5,
+    "val_split_ratio": 0.05,
+    "kd_split_ratio": 0.05,
+    "debug_baseline_only": true
+  },
+  "observed_log": {
+    "output_dataset": "fashion_mnist",
+    "cells": [
+      11,
+      13,
+      15,
+      16
+    ],
+    "poisoned_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "trigger_pattern": "square",
+    "trigger_size": 5,
+    "target_label": 7,
+    "poison_ratio": 0.3,
+    "kd_client_ids": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "test_samples": 10000,
+    "kd_samples": 12664,
+    "val_samples": 3000,
+    "completed_train_rounds": 10,
+    "fedrecover_log": "[FedRecover] clean_clients=40, rounds=10, warmup=1, correction_period=5, final=1, lr=0.01, local_epochs=5",
+    "kd_epochs": 20,
+    "aggregation_count": 10,
+    "final_acc_bsr": {
+      "Train": [
+        87.19,
+        84.73
+      ],
+      "FedEraser": [
+        77.96,
+        0.94
+      ],
+      "KD": [
+        85.7,
+        0.67
+      ],
+      "FedRecall": [
+        85.66,
+        0.48
+      ],
+      "FedRecover": [
+        81.29,
+        0.22
+      ]
+    }
+  }
+}

@@ -1,0 +1,107 @@
+--- Cell 1 (stdout) ---
+Python exe: <python>
+PyTorch: 2.6.0+cu124
+torch.version.cuda: 12.4
+CUDA available: True
+CUDA_VISIBLE_DEVICES: None
+GPU: NVIDIA GeForce RTX 4060 Laptop GPU
+
+--- Cell 2 (stdout) ---
+Directory not found or already deleted: fl_history
+Directory not found or already deleted: models
+Directory not found or already deleted: triggered
+
+--- Cell 7 (stdout) ---
+Implementing backdoor attack on client 0
+Backdoor parameters for client 0: target_label=7, poison_ratio=0.3, trigger_pattern=square, trigger_size=3
+Creating test/val/kd split with IID distribution (stratified sampling)
+
+验证IID分布:
+测试集 (22126样本) 类别分布: {0: 1483, 1: 4334, 2: 3526, 3: 2450, 4: 2145, 5: 2026, 6: 1680, 7: 1716, 8: 1411, 9: 1355}
+测试集 类别比例: {0: '6.7%', 1: '19.6%', 2: '15.9%', 3: '11.1%', 4: '9.7%', 5: '9.2%', 6: '7.6%', 7: '7.8%', 8: '6.4%', 9: '6.1%'}
+KD集 (2604样本) 类别分布: {0: 174, 1: 510, 2: 415, 3: 288, 4: 252, 5: 239, 6: 198, 7: 202, 8: 166, 9: 160}
+KD集 类别比例: {0: '6.7%', 1: '19.6%', 2: '15.9%', 3: '11.1%', 4: '9.7%', 5: '9.2%', 6: '7.6%', 7: '7.8%', 8: '6.4%', 9: '6.1%'}
+验证集 (1302样本) 类别分布: {0: 87, 1: 255, 2: 208, 3: 144, 4: 126, 5: 119, 6: 99, 7: 101, 8: 83, 9: 80}
+验证集 类别比例: {0: '6.7%', 1: '19.6%', 2: '16.0%', 3: '11.1%', 4: '9.7%', 5: '9.1%', 6: '7.6%', 7: '7.8%', 8: '6.4%', 9: '6.1%'}
+test=22126 (85%), kd=2604 (10%), val=1302 (5%).
+
+--- Cell 8 (stdout) ---
+Created directory for FL history: ./fl_history
+
+--- Round 1 ---
+Backdoor Recall (non-7 samples): 0.00%
+Backdoor Precision (predicted 7): 0.00%
+Test Loss: 2.3474 | Test Accuracy: 10.12% | BDSR: 0.00%
+Saved complete history to ./fl_history\complete_history_r0-r0.pkl
+
+--- Round 2 ---
+Backdoor Recall (non-7 samples): 21.87%
+Backdoor Precision (predicted 7): 89.05%
+Test Loss: 2.2724 | Test Accuracy: 13.71% | BDSR: 21.87%
+Saved complete history to ./fl_history\complete_history_r0-r1.pkl
+train time: 88.4194 s
+
+--- Cell 9 (display_data) ---
+<Figure size 640x480 with 1 Axes>
+
+--- Cell 10 (stdout) ---
+
+=== Starting Unlearning Phase ===
+Model loading time: 0.29 seconds
+History loading time: 0.47 seconds
+Loaded federated learning history, total rounds: 2, number of clients: 10
+FedEraser initialization time: 0.76 seconds
+Starting FedEraser, removing client IDs: [0]
+Model evaluation time: 9.15 seconds
+Backdoor Recall (non-7 samples): 14.32%
+Backdoor Precision (predicted 7): 93.35%
+Round -1 (baseline): Test Loss = 2.6250, Accuracy = 17.00%, Backdoor SR = 14.32%
+--- FedEraser processing round 0 (serial) ---
+Client 0 total training time: 1.68 seconds
+Client 1 total training time: 0.75 seconds
+Client 2 total training time: 1.50 seconds
+Client 3 total training time: 3.18 seconds
+Client 4 total training time: 2.12 seconds
+Client 5 total training time: 3.75 seconds
+Client 6 total training time: 1.11 seconds
+Client 7 total training time: 1.62 seconds
+Client 8 total training time: 1.19 seconds
+Client training time statistics - Min: 0.75s, Max: 3.75s, Average: 1.88s
+Total training time for all clients: 16.91 seconds
+FedEraser calibration time: 0.27 seconds
+Model evaluation time: 15.20 seconds
+Backdoor Recall (non-7 samples): 0.00%
+Backdoor Precision (predicted 7): 0.00%
+Round 0: Test Loss = 2.2507, Accuracy = 16.88%, Backdoor SR = 0.00%
+--- FedEraser processing round 1 (serial) ---
+Client 0 total training time: 1.02 seconds
+Client 1 total training time: 0.50 seconds
+Client 2 total training time: 0.97 seconds
+Client 3 total training time: 1.98 seconds
+Client 4 total training time: 1.15 seconds
+Client 5 total training time: 2.19 seconds
+Client 6 total training time: 0.75 seconds
+Client 7 total training time: 1.04 seconds
+
+--- Cell 11 (stdout) ---
+Starting Retrain (without backdoor client)...
+Implementing backdoor attack on client 0
+Backdoor parameters for client 0: target_label=7, poison_ratio=0.3, trigger_pattern=square, trigger_size=3
+
+--- Retrain Round 1/2 ---
+Backdoor Recall (non-7 samples): 0.00%
+Backdoor Precision (predicted 7): 0.00%
+Retrain Test Accuracy: 13.45% | Loss: 3.8303 | Backdoor SR: 0.00%
+
+--- Retrain Round 2/2 ---
+Backdoor Recall (non-7 samples): 1.00%
+Backdoor Precision (predicted 7): 8.23%
+Retrain Test Accuracy: 94.91% | Loss: 0.1659 | Backdoor SR: 1.00%
+Retrain finished and saved.
+retrain time: 145.6835s
+
+--- Cell 12 (display_data) ---
+<Figure size 640x480 with 1 Axes>
+
+--- Cell 13 (stdout) ---
+Results have been saved to ./results.xlsx
