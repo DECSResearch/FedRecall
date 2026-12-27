@@ -23,13 +23,6 @@ This repository provides a revised official implementation of FedRecall. It incl
 
 FedRecall performs client-level federated unlearning on non-IID data. One branch [replays updates](federaser.py#L329) from retained clients. A second branch distills the original global model into a student using clean data from a subset of those clients. [FedRecall](hybrideraser.py) adjusts the mixing weight at each step based on both branches’ validation accuracy and recent trends.
 
-## What changed
-
-- **Replay calibration.** FedEraser and the replay branch of FedRecall now compute the update direction from the model at the start of the step to the new client average. The previous calculation subtracted the new average from itself, canceling the direction.
-- **Retraining.** Retrain now reuses the retained clients’ original data partitions and starts from the same initial weights as the original training run.
-- **Randomness.** Each method resets its random state and uses separate data loader generators so that earlier methods do not advance its random sequence.
-- **Fusion schedule.** The revised runs update the mixing weight every round and fuse every five rounds, including the final round. Some [historical runs](logs/old/) fused every round.
-
 ## Quick start
 
 Use a fresh Python 3.12 environment.
