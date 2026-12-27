@@ -28,8 +28,6 @@ The notebook defaults to the E1-09 setting. The 25-client, α = 0.5 runs for the
 
 The seed-42 runs use a shared initialization and separate random streams for each method. Retrain reuses the retained partitions. KD selects positions in the clean retained client list. FedEraser measures the new update from the pre-step model. The client branch averages retained clients' BatchNorm statistics. FedRecall updates its weight each round and fuses at steps 5 and 10, including the last step.
 
-[Published values](paper_matrix.md) serve as comparison targets. This implementation includes corrections to replay calibration and retraining partitions. It follows the released code's client averaging for BatchNorm. The paper describes an initial refresh. Numerical results can differ from the published tables.
-
 ## Batch runs
 
 The launcher uses the first visible CUDA device when PyTorch detects CUDA. It otherwise uses the CPU, including on machines with no NVIDIA GPU. You can select a GPU by setting `CUDA_VISIBLE_DEVICES` before launching Python. Install the PyTorch build appropriate for your platform. The reference run used Python 3.12.3 and the CUDA 13.0 build of the versions in `requirements.txt`.
