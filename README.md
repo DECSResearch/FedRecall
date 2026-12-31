@@ -23,6 +23,41 @@ This repository provides a revised official implementation of FedRecall. It incl
 
 FedRecall performs client-level federated unlearning on non-IID data. One branch [replays updates](federaser.py#L329) from retained clients. A second branch distills the original global model into a student using clean data from a subset of those clients. [FedRecall](hybrideraser.py) adjusts the mixing weight at each step based on both branches’ validation accuracy and recent trends.
 
+## What Changed
+
+FedRecall retains its two-branch architecture and the formula for computing the dynamic fusion weight.
+
+- **Fusion schedule.** We used $I_{\mathrm{agg}} = 1$ in the original experiments, fusing the two branches after every round. The paper lists $I_{\mathrm{agg}} = 5$ in error. The revised runs use $I_{\mathrm{agg}} = 5$. We update the mixing weight every round and fuse the branches at rounds 5 and 10. This gives the revised plots two measurements of the fused model per run, compared with ten in the original plots.
+
+- **Replay calibration.** In the original implementation, FedEraser and the replay branch of FedRecall subtracted the current round's client-averaged weights from themselves. This canceled the update or left small floating-point residuals that could mislead the update direction after normalization. The following simplified code illustrates the issue.
+
+  ```python
+  # Original implementation
+  delta = sum(weights) / n - sum(w / n for w in weights)  # = 0 in exact arithmetic, but floating-point rounding can leave a tiny residual
+
+  # Corrected implementation
+  round_start = previous_round_weights
+  delta = sum(w - round_start for w in weights) / n
+  ```
+
+- **Retraining and reproducibility.** The original retraining code repartitioned the data when rebuilding the data loaders, so retained clients could receive different samples. Retraining now reuses the retained clients’ original data partitions and the initial weights from the original training run. We also reset the random state before each method and give each data loader its own random number generator.
+
+- **FedRecover (L-BFGS).** We replaced the simplified scalar approximation, which only rescales the input vector, with the compact matrix formulation of L-BFGS for computing Hessian–vector products.
+
+[Original implementation](https://github.com/DECSResearch/FedRecall/tree/bcfc7909c563e816236512352a74ce5017b50d1c)
+
+## Impact on Experimental Results
+
+We reran all 14 experimental settings with seed 42. Each setting contributes equally to the averages below.
+
+- **Overall performance.** FedRecall’s average clean accuracy changed from 86.81% to 85.86%, while its average backdoor success rate decreased from 0.69% to 0.55%. FedRecall retained the highest average clean accuracy among the four unlearning methods, followed by FedRecover (84.26%), KD (83.92%) and FedEraser (82.16%).
+
+- **Comparison with retraining.** In the paper, FedRecall achieved higher clean accuracy than retraining on MNIST (25 clients, α = 0.1), Fashion-MNIST (25 clients, α = 0.1) and CIFAR-10 (25 clients, α = 0.5). In the revised runs, FedRecall exceeded retraining on MNIST (10 clients, α = 0.5) and Fashion-MNIST (25 clients, α = 0.1). These observed advantages over retraining remain consistent with the explanation provided in the original paper.
+
+The revised results continue to support the paper’s conclusions regarding the effectiveness of FedRecall under data heterogeneity.
+
+[Detailed comparison with the published results](logs/new/comparison.csv)
+
 ## Quick start
 
 Use a fresh Python 3.12 environment.
